@@ -3,7 +3,7 @@
     "ten": "Đoàn Phú Tiến",
     "chucDanh": "Kiến trúc sư · Diễn họa 3D kiến trúc & nội thất",
     "heroDong1": "Kiến trúc",
-    "heroDong2": "của",
+    "heroDong2": "",
     "heroNghieng": "nội thất",
     "gioiThieuNgan": "Kiến trúc sư, diễn họa 3D kiến trúc và nội thất. Tôi tạo nên những hình ảnh chân thực, để ý tưởng được nhìn thấy trước khi được xây dựng.",
     "tuDoc": [
@@ -24,16 +24,14 @@
     "phanMem": [
       "SketchUp",
       "V-Ray",
-      "Enscape",
-      "D5 Render",
-      "Lumion",
+      "3Dsmax",
       "AutoCAD",
       "Photoshop"
     ],
     "kyNang": [
       {
         "ten": "SketchUp",
-        "muc": 95
+        "muc": 80
       },
       {
         "ten": "V-Ray",
@@ -95,7 +93,7 @@
         "moTa": "Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."
       }
     ],
-    "anhChiaSe": ""
+    "anhChiaSe": "uploads/mx21t20pwqlt.jpg"
   },
   "projects": [
     {
