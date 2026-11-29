@@ -97,5 +97,29 @@
     ],
     "anhChiaSe": ""
   },
-  "projects": []
+  "projects": [
+    {
+      "slug": "fdg",
+      "ten": "fdg",
+      "loai": "Kiến trúc",
+      "diaDiem": "fdsf",
+      "nam": "2026",
+      "dienTich": "",
+      "phanMem": "fsdf",
+      "noiBat": true,
+      "moTa": "sdfdsf",
+      "anhBia": "uploads/mx1kutp9t53y.webp",
+      "anhClay": "uploads/mx1kv09fv4q5.webp",
+      "thuVien": [
+        "uploads/mx1kv9frezm7.webp",
+        "uploads/mx1kv9h1fxte.webp",
+        "uploads/mx1kv9is9juq.webp",
+        "uploads/mx1kv9n0pkx9.webp",
+        "uploads/mx1kv9o4j817.webp",
+        "uploads/mx1kv9oph248.webp",
+        "uploads/mx1kv9plv005.webp",
+        "uploads/mx1kv9rm5efz.webp"
+      ]
+    }
+  ]
 }
