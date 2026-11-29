@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Montserrat:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: a quiet studio back-office, same editorial tone as the portfolio.
@@ -17,11 +17,11 @@ PICTURE: the project thumbnails themselves; no decoration.
 COLOUR and TYPE: stone white / warm night, taupe accent; Playfair Display headings + Be Vietnam Pro.
 LAYOUT: sticky sidebar + sticky top bar (publish), slide-over editor, stacked on phones.
 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121110);--bg2:light-dark(#ebe7e1,#1c1b19);--card:light-dark(#fff,#181716);--ink:light-dark(#111,#ece8e1);--mute:light-dark(#6f6a63,#9c968c);--line:light-dark(#d9d4cc,#2e2c29);--acc:light-dark(#8c7f6c,#b9a88f);--bad:light-dark(#b3392e,#e5776c);--ok:light-dark(#3d7a4f,#7cc28f);--serif:'Playfair Display',Georgia,serif}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121110);--bg2:light-dark(#ebe7e1,#1c1b19);--card:light-dark(#fff,#181716);--ink:light-dark(#111,#ece8e1);--mute:light-dark(#6f6a63,#9c968c);--line:light-dark(#d9d4cc,#2e2c29);--acc:light-dark(#8c7f6c,#b9a88f);--bad:light-dark(#b3392e,#e5776c);--ok:light-dark(#3d7a4f,#7cc28f);--head:'Montserrat','Be Vietnam Pro',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--head);font-weight:300;margin:0;line-height:1.15;letter-spacing:-.02em}
 a{color:inherit}p{margin:0}.mute,.hint{color:var(--mute)}.hint{font-size:13px;margin-top:6px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .btn{font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;min-height:46px;padding:0 22px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
@@ -42,7 +42,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:30px;padding:0;b
 /* login */
 #login{min-height:100svh;display:grid;place-items:center;padding:24px}
 .lc{width:min(100%,480px);background:var(--card);border:1px solid var(--line);padding:clamp(24px,5vw,44px)}
-.lg{font-family:var(--serif);font-size:22px;margin-bottom:26px}.lc h1{font-size:40px;margin-bottom:12px}.lc>p{margin-bottom:26px}
+.lg{font-family:var(--head);font-weight:500;font-size:16px;margin-bottom:26px;display:flex;align-items:center;gap:12px}.lg svg{width:32px;height:32px;flex:none}.lc h1{font-size:30px;margin-bottom:12px}.lc>p{margin-bottom:26px}
 .err{color:var(--bad);font-size:14px;margin:0 0 16px;white-space:pre-line}
 details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}summary{cursor:pointer;min-height:32px}
 details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin-bottom:8px}details code{background:var(--bg2);padding:1px 6px;font-size:13px}
@@ -58,14 +58,14 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 #top .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #main{padding:clamp(24px,4vw,56px) clamp(16px,3vw,44px) 90px;max-width:1040px}
 #main>.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
-#main h2{font-size:clamp(32px,4vw,48px)}#main h2 em{font-style:italic}
+#main h2{font-size:clamp(24px,2.8vw,34px)}#main h2 em{font-style:italic}
 .sec{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,34px);margin-bottom:26px}
-.sec>h3{font-size:24px;margin-bottom:22px}
+.sec>h3{font-size:19px;font-weight:400;margin-bottom:22px}
 /* projects */
 .pr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:12px}
-.th{aspect-ratio:4/3;background:var(--bg2);overflow:hidden;display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--mute)}
+.th{aspect-ratio:4/3;background:var(--bg2);overflow:hidden;display:grid;place-items:center;font-family:var(--head);font-size:26px;color:var(--mute)}
 .th img{width:100%;height:100%;object-fit:cover}
-.pr h3{font-size:21px}.pr .m{font-size:13px;color:var(--mute);margin-top:4px}
+.pr h3{font-size:17px;font-weight:400}.pr .m{font-size:13px;color:var(--mute);margin-top:4px}
 .star{color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-left:8px}
 .ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .empty{border:1px dashed var(--line);padding:50px 20px;text-align:center;color:var(--mute)}
@@ -80,7 +80,7 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 .li .lt{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .li .lt div{display:flex;gap:4px}.li .lt button{width:36px;height:36px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.li .lt button:hover{border-color:var(--ink)}
 .li .f{margin-bottom:14px}.rg{display:flex;align-items:center;gap:14px}.rg output{width:3.2em;text-align:right;font-size:14px}
-.pvh{font-family:var(--serif);font-size:clamp(34px,5vw,56px);line-height:1;padding:26px;background:var(--bg);border:1px solid var(--line);margin-bottom:24px}.pvh em{font-style:italic}
+.pvh{font-family:var(--head);font-weight:300;font-size:clamp(26px,3.6vw,42px);line-height:1.2;padding:26px;background:var(--bg);border:1px solid var(--line);margin-bottom:24px}.pvh em{font-style:italic}
 .og{max-width:420px;border:1px solid var(--line);background:var(--card);margin-top:14px}.og .im{aspect-ratio:1200/630;background:var(--bg2);overflow:hidden}.og img{width:100%;height:100%;object-fit:cover;display:block}.og div.tx{padding:12px 14px;font-size:14px}.og small{color:var(--mute);display:block;font-size:12px}.og b{font-weight:500;display:block}
 /* drawer */
 #dr{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end;animation:fd .3s}
@@ -94,6 +94,15 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 .spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:rot .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:10px}@keyframes rot{to{transform:rotate(360deg)}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,520px)}
 #toast div{background:var(--ink);color:var(--bg);padding:12px 20px;font-size:14px;animation:fd .3s;box-shadow:0 8px 30px rgba(0,0,0,.25);width:100%}#toast .bad{background:var(--bad);color:#fff}
+.th,.pv,.gi{border-radius:10px;overflow:hidden}
+.f>.chk{text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);margin-bottom:12px}.og{border-radius:12px;overflow:hidden}
+.pos{display:grid;grid-template-columns:repeat(3,46px);gap:6px}
+.pos button{width:46px;height:46px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;border-radius:8px;padding:0}
+.pos button i{width:10px;height:10px;border-radius:50%;background:var(--line)}.pos button:hover{border-color:var(--mute)}
+.pos button.on{border-color:var(--ink)}.pos button.on i{background:var(--ink)}
+.wbg{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.wbg button.on{background:var(--ink);color:var(--bg)}
+#wmc{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}
+.pv.wmpv{background:#6b6b6b}.pv.wmpv img{object-fit:contain;padding:12px}
 @media(max-width:860px){#shell{grid-template-columns:minmax(0,1fr);align-content:start}#side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px;border:0;border-bottom:1px solid var(--line);gap:4px;align-items:center}#side .lg,#side .sp{display:none}.nv{flex:none;border-left:0;border-bottom:2px solid transparent;white-space:nowrap}.nv.on{border-bottom-color:var(--ink)}.pr{grid-template-columns:80px minmax(0,1fr)}.pr .ra{grid-column:1/-1;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -101,7 +110,7 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 <body>
 <section id="login" hidden>
  <div class="lc">
-  <div class="lg">Đoàn Phú Tiến.</div>
+  <div class="lg"><svg viewBox="48 48 904 904" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M48 48H952V952H48Z M121 121H463V486L121 828Z M536 121H827L536 412Z M173 879L463 589V879Z M878 174V879H536V515Z"/></svg>Đoàn Phú Tiến</div>
   <h1>Trang quản trị</h1>
   <p class="mute">Đăng nhập bằng mã truy cập GitHub (token). Chỉ cần làm một lần trên mỗi máy.</p>
   <div class="f"><label for="l-owner">Tên tài khoản GitHub</label><input id="l-owner" value="doanphutien" autocomplete="off" autocapitalize="off"></div>
@@ -124,7 +133,7 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 </section>
 
 <div id="shell" hidden>
- <aside id="side"><div class="lg">Đoàn Phú Tiến.</div><div id="nav" style="display:contents"></div><div class="sp"></div><button class="nv" data-a="logout">Đăng xuất</button></aside>
+ <aside id="side"><div class="lg"><svg viewBox="48 48 904 904" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M48 48H952V952H48Z M121 121H463V486L121 828Z M536 121H827L536 412Z M173 879L463 589V879Z M878 174V879H536V515Z"/></svg>Đoàn Phú Tiến</div><div id="nav" style="display:contents"></div><div class="sp"></div><button class="nv" data-a="logout">Đăng xuất</button></aside>
  <div>
   <div id="top"><div class="st"><span class="dot" id="dot"></span><span id="stt"></span></div><div class="acts"><button class="ib" data-a="theme" aria-label="Chuyển sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="btn sm ghost" id="viewsite" target="_blank" rel="noopener">Xem web ↗</a><button class="btn pri" id="pub" data-a="publish">Đăng lên web</button></div></div>
   <main id="main"></main>
@@ -135,14 +144,18 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 <script>
 {
 /* ============ Dữ liệu mặc định ============ */
-const DEF_SETTINGS={"ten":"Đoàn Phú Tiến","chucDanh":"Kiến trúc sư · Diễn họa 3D kiến trúc & nội thất","heroDong1":"Kiến trúc","heroDong2":"của","heroNghieng":"ánh sáng.","gioiThieuNgan":"Kiến trúc sư, diễn họa 3D kiến trúc và nội thất. Tôi tạo nên những hình ảnh chân thực, để ý tưởng được nhìn thấy trước khi được xây dựng.","tuDoc":["Không gian","Ánh sáng","Vật liệu"],"gioiThieu":"Kiến trúc sư và nhà thiết kế nội thất, tập trung vào diễn họa 3D chân thực cho nhà ở, biệt thự và không gian thương mại. Mỗi hình ảnh là sự cân bằng giữa ánh sáng, vật liệu và cảm xúc của không gian.","email":"email-cua-ban@gmail.com","dienThoai":"09xx xxx xxx","zalo":"09xx xxx xxx","facebook":"","behance":"","instagram":"","diaChi":"Việt Nam","cv":"","anhDaiDien":"","phanMem":["SketchUp","V-Ray","Enscape","D5 Render","Lumion","AutoCAD","Photoshop"],"kyNang":[{"ten":"SketchUp","muc":95},{"ten":"V-Ray","muc":88},{"ten":"Enscape","muc":85},{"ten":"D5 Render","muc":80},{"ten":"AutoCAD","muc":85},{"ten":"Photoshop","muc":80}],"kinhNghiem":[{"thoiGian":"2023 – nay","viTri":"Kiến trúc sư · Diễn họa 3D","congTy":"Tên công ty","moTa":"Mô tả ngắn công việc, loại dự án và vai trò của bạn."},{"thoiGian":"2020 – 2023","viTri":"Thiết kế nội thất","congTy":"Tên công ty","moTa":"Mô tả ngắn công việc, loại dự án và vai trò của bạn."}],"hocVan":[{"thoiGian":"2015 – 2020","nganh":"Kiến trúc","truong":"Tên trường"}],"quyTrinh":[{"ten":"Tiếp nhận ý tưởng","moTa":"Trao đổi brief, bản vẽ, phong cách mong muốn và tiến độ."},{"ten":"Dựng mô hình 3D","moTa":"Dựng hình chính xác theo hồ sơ thiết kế, chốt bố cục và góc camera."},{"ten":"Vật liệu & ánh sáng","moTa":"Hoàn thiện vật liệu, cây xanh, đồ rời và kịch bản ánh sáng ngày, đêm."},{"ten":"Render & hậu kỳ","moTa":"Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."}],"anhChiaSe":""};
+const DEF_SETTINGS={"ten": "Đoàn Phú Tiến", "chucDanh": "Kiến trúc sư · Diễn họa 3D kiến trúc & nội thất", "heroDong1": "Kiến trúc", "heroDong2": "của", "heroNghieng": "ánh sáng.", "gioiThieuNgan": "Kiến trúc sư, diễn họa 3D kiến trúc và nội thất. Tôi tạo nên những hình ảnh chân thực, để ý tưởng được nhìn thấy trước khi được xây dựng.", "tuDoc": ["Không gian", "Ánh sáng", "Vật liệu"], "gioiThieu": "Kiến trúc sư và nhà thiết kế nội thất, tập trung vào diễn họa 3D chân thực cho nhà ở, biệt thự và không gian thương mại. Mỗi hình ảnh là sự cân bằng giữa ánh sáng, vật liệu và cảm xúc của không gian.", "email": "email-cua-ban@gmail.com", "dienThoai": "09xx xxx xxx", "zalo": "09xx xxx xxx", "facebook": "", "behance": "", "instagram": "", "diaChi": "Việt Nam", "cv": "", "anhDaiDien": "", "phanMem": ["SketchUp", "V-Ray", "Enscape", "D5 Render", "Lumion", "AutoCAD", "Photoshop"], "kinhNghiem": [{"thoiGian": "2023 – nay", "viTri": "Kiến trúc sư · Diễn họa 3D", "congTy": "Tên công ty", "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."}, {"thoiGian": "2020 – 2023", "viTri": "Thiết kế nội thất", "congTy": "Tên công ty", "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."}], "hocVan": [{"thoiGian": "2015 – 2020", "nganh": "Kiến trúc", "truong": "Tên trường"}], "quyTrinh": [{"ten": "Tiếp nhận ý tưởng", "moTa": "Trao đổi brief, bản vẽ, phong cách mong muốn và tiến độ."}, {"ten": "Dựng mô hình 3D", "moTa": "Dựng hình chính xác theo hồ sơ thiết kế, chốt bố cục và góc camera."}, {"ten": "Vật liệu & ánh sáng", "moTa": "Hoàn thiện vật liệu, cây xanh, đồ rời và kịch bản ánh sáng ngày, đêm."}, {"ten": "Render & hậu kỳ", "moTa": "Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."}], "anhChiaSe": ""};
 const DEMO_PROJECTS=[
  {slug:'biet-thu-ven-ho',ten:'Biệt thự ven hồ',loai:'Kiến trúc',diaDiem:'Đà Lạt, Lâm Đồng',nam:'2026',dienTich:'420 m²',phanMem:'SketchUp, V-Ray',noiBat:true,moTa:'Mô tả mẫu cho dự án.',anhBia:'',anhClay:'',thuVien:[]},
  {slug:'penthouse-toi-gian',ten:'Penthouse tối giản',loai:'Nội thất',diaDiem:'TP. Hồ Chí Minh',nam:'2026',dienTich:'180 m²',phanMem:'SketchUp, Enscape',noiBat:true,moTa:'Mô tả mẫu cho dự án.',anhBia:'',anhClay:'',thuVien:[]}
 ];
 const BLANK={kyNang:{ten:'',muc:80},kinhNghiem:{thoiGian:'',viTri:'',congTy:'',moTa:''},hocVan:{thoiGian:'',nganh:'',truong:''},quyTrinh:{ten:'',moTa:''}};
+const DEF_WM={bat:true,logo:'',mau:'trang',doMo:60,kichThuoc:14,leMep:3,viTri:'br',thuVien:true,anhBia:false,anhClay:false};
+const LOGO_SVG='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="48 48 904 904"><path fill="#000" fill-rule="evenodd" d="M48 48H952V952H48Z M121 121H463V486L121 828Z M536 121H827L536 412Z M173 879L463 589V879Z M878 174V879H536V515Z"/></svg>';
+const DEF_LOGO='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG);
+const WMPOS=['tl','tc','tr','ml','mc','mr','bl','bc','br'],WMN={t:'trên',m:'giữa',b:'dưới',l:'trái',c:'giữa',r:'phải'};
 const IMGO={main:{max:2400},ava:{max:1100},og:{cover:[1200,630],fmt:'jpg'}};
-const NAV=[['projects','Dự án'],['home','Trang chủ'],['profile','Hồ sơ & CV'],['contact','Liên hệ'],['share','Chia sẻ link']];
+const NAV=[['projects','Dự án'],['home','Trang chủ'],['profile','Hồ sơ & CV'],['contact','Liên hệ'],['wm','Logo bản quyền'],['share','Chia sẻ link']];
 
 /* ============ Trạng thái ============ */
 const $=q=>document.querySelector(q);
@@ -155,13 +168,14 @@ const slugify=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g
 const root=()=>({d:data,e:editing});
 const get=p=>{const a=p.split('.');let o=root()[a[0]];for(const k of a.slice(1)){if(o==null)return;o=o[k]}return o};
 const set=(p,v)=>{const a=p.split('.');let o=root()[a[0]];for(const k of a.slice(1,-1))o=o[k];o[a[a.length-1]]=v};
-const refs=d=>{const s=new Set(),add=v=>{if(v&&/^uploads\//.test(v))s.add(v)};add(d.settings.anhDaiDien);add(d.settings.anhChiaSe);add(d.settings.cv);d.projects.forEach(p=>{add(p.anhBia);add(p.anhClay);(p.thuVien||[]).forEach(add)});return s};
+const refs=d=>{const s=new Set(),add=v=>{if(v&&/^uploads\//.test(v))s.add(v)};add(d.settings.anhDaiDien);add(d.settings.anhChiaSe);add(d.settings.cv);add(d.settings.banQuyen&&d.settings.banQuyen.logo);d.projects.forEach(p=>{add(p.anhBia);add(p.anhClay);(p.thuVien||[]).forEach(add)});return s};
 const dirty=()=>{const u=refs(data);return JSON.stringify(data)!==origJson||[...pending].some(([k,f])=>!f.done&&u.has(k))};
 const siteUrl=()=>{const o=cfg.owner||'doanphutien',r=cfg.repo||'doanphutien.github.io';return `https://${o}.github.io/`+(r.toLowerCase()===o.toLowerCase()+'.github.io'?'':r+'/')};
 const imgUrl=v=>!v?'':(pending.get(v)?.url||(cfg.demo?'':'../'+v));
 function norm(j){
  const d={settings:Object.assign(clone(DEF_SETTINGS),(j&&j.settings)||{}),projects:[]};
- for(const k of ['kyNang','kinhNghiem','hocVan','quyTrinh','phanMem','tuDoc'])if(!Array.isArray(d.settings[k]))d.settings[k]=clone(DEF_SETTINGS[k]);
+ d.settings.banQuyen=Object.assign({},DEF_WM,d.settings.banQuyen||{});
+ for(const k of ['kinhNghiem','hocVan','quyTrinh','phanMem','tuDoc'])if(!Array.isArray(d.settings[k]))d.settings[k]=clone(DEF_SETTINGS[k]);
  d.projects=((j&&j.projects)||[]).map(p=>Object.assign({slug:'',ten:'',loai:'',diaDiem:'',nam:'',dienTich:'',phanMem:'',noiBat:false,moTa:'',anhBia:'',anhClay:'',thuVien:[]},p,{thuVien:Array.isArray(p.thuVien)?p.thuVien:[]}));
  return d;
 }
@@ -201,6 +215,9 @@ async function addImgs(files,o){
 const inp=(l,p,o={})=>{let v=get(p);if(o.csv)v=(v||[]).join(', ');const a=`data-p="${p}"${o.csv?' data-csv="1"':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}`;
  return `<div class="f"><label>${l}</label>${o.area?`<textarea ${a} rows="${o.rows||4}">${esc(v)}</textarea>`:`<input ${a} value="${esc(v)}"${o.list?` list="${o.list}"`:''}${o.type?` type="${o.type}"`:''}>`}${o.hint?`<p class="hint">${o.hint}</p>`:''}</div>`};
 const imgF=(l,p,opt,hint)=>{const v=get(p);return `<div class="f"><label>${l}</label><div class="imgf"><div class="pv">${v?`<img src="${esc(imgUrl(v))}" alt="">`:'Chưa có ảnh'}</div><div class="acts"><button class="btn sm" data-a="pick" data-p="${p}" data-o="${opt}">${v?'Đổi ảnh':'Chọn ảnh'}</button>${v?`<button class="btn sm ghost" data-a="clr" data-p="${p}">Xóa</button>`:''}</div></div>${hint?`<p class="hint">${hint}</p>`:''}</div>`};
+const rng=(l,p,min,max)=>{const v=+get(p)||0;return `<div class="f"><label>${l}</label><div class="rg"><input type="range" min="${min}" max="${max}" value="${v}" data-p="${p}"><output>${v}%</output></div></div>`};
+const sel=(l,p,o)=>`<div class="f"><label>${l}</label><select data-p="${p}">${o.map(([v,t])=>`<option value="${v}"${get(p)===v?' selected':''}>${t}</option>`).join('')}</select></div>`;
+const chk=(l,p)=>`<label class="chk"><input type="checkbox" data-p="${p}"${get(p)?' checked':''}> ${l}</label>`;
 const listEd=(p,cols,title)=>{const arr=get(p)||[];const key=p.split('.').pop();
  return arr.map((it,i)=>`<div class="li"><div class="lt"><span>${title} ${i+1}</span><div><button data-a="mv" data-p="${p}" data-i="${i}" data-d="-1" aria-label="Lên">↑</button><button data-a="mv" data-p="${p}" data-i="${i}" data-d="1" aria-label="Xuống">↓</button><button data-a="rm" data-p="${p}" data-i="${i}" aria-label="Xóa">✕</button></div></div>${cols.map(c=>c.r?`<div class="f"><label>${c.l}</label><div class="rg"><input type="range" min="0" max="100" value="${+it[c.k]||0}" data-p="${p}.${i}.${c.k}"><output>${+it[c.k]||0}%</output></div></div>`:inp(c.l,`${p}.${i}.${c.k}`,{area:c.a,rows:2})).join('')}</div>`).join('')+`<button class="btn sm" data-a="add" data-p="${p}" data-b="${key}">+ Thêm</button>`};
 
@@ -215,11 +232,30 @@ function render(){
   (data.projects.length?data.projects.map((p,i)=>`<div class="pr"><div class="th">${p.anhBia?`<img src="${esc(imgUrl(p.anhBia))}" alt="">`:esc((p.ten||'?')[0])}</div><div><h3>${esc(p.ten||'Chưa đặt tên')}${p.noiBat?'<span class="star">★ Trang chủ</span>':''}</h3><p class="m">${esc([p.loai,p.nam,p.diaDiem].filter(Boolean).join(' · '))}</p></div><div class="ra"><button class="btn sm ghost" data-a="pmv" data-i="${i}" data-d="-1" aria-label="Lên">↑</button><button class="btn sm ghost" data-a="pmv" data-i="${i}" data-d="1" aria-label="Xuống">↓</button><button class="btn sm ghost" data-a="pcopy" data-i="${i}">Chép link</button><button class="btn sm" data-a="pedit" data-i="${i}">Sửa</button><button class="btn sm bad" data-a="pdel" data-i="${i}">Xóa</button></div></div>`).join('')+`<p class="hint">Thứ tự ở đây là thứ tự hiển thị trên web. Dự án đánh dấu ★ sẽ xuất hiện ở trang chủ.</p>`:`<div class="empty">Chưa có dự án nào.<br>Bấm "Thêm dự án" để đăng dự án đầu tiên.</div>`);
  }
  if(view==='home')h=`<div class="hd"><h2>Trang <em>chủ</em></h2></div><div class="sec"><h3>Tiêu đề lớn</h3><div class="pvh">${esc(s.heroDong1)}<br>${esc(s.heroDong2)} <em>${esc(s.heroNghieng)}</em></div><div class="row2">${inp('Dòng 1','d.settings.heroDong1')}${inp('Dòng 2','d.settings.heroDong2')}</div>${inp('Chữ in nghiêng (cuối dòng 2)','d.settings.heroNghieng')}${inp('Giới thiệu ngắn','d.settings.gioiThieuNgan',{area:1,rows:3})}${inp('Ba từ chạy dọc mép phải','d.settings.tuDoc',{csv:1,hint:'Cách nhau bằng dấu phẩy. Ví dụ: Không gian, Ánh sáng, Vật liệu'})}</div><div class="sec"><h3>Quy trình làm việc</h3>${listEd('d.settings.quyTrinh',[{k:'ten',l:'Tên bước'},{k:'moTa',l:'Mô tả',a:1}],'Bước')}</div>`;
- if(view==='profile')h=`<div class="hd"><h2>Hồ sơ &amp; <em>CV</em></h2></div><div class="sec"><h3>Thông tin chung</h3><div class="row2">${inp('Họ và tên','d.settings.ten')}${inp('Chức danh','d.settings.chucDanh')}</div>${inp('Giới thiệu bản thân','d.settings.gioiThieu',{area:1,rows:5})}${imgF('Ảnh đại diện','d.settings.anhDaiDien','ava','Ảnh chân dung tỉ lệ dọc đẹp nhất. Nếu bỏ trống, web hiển thị chữ cái đầu tên.')}<div class="f"><label>File CV (PDF)</label><div class="imgf"><span>${s.cv?'Đã có file CV':'Chưa có file CV'}</span><button class="btn sm" data-a="pickcv">${s.cv?'Đổi file':'Chọn file PDF'}</button>${s.cv?'<button class="btn sm ghost" data-a="clr" data-p="d.settings.cv">Xóa</button>':''}</div><p class="hint">Nút "Tải CV" trên web chỉ hiện khi đã có file.</p></div></div><div class="sec"><h3>Phần mềm sử dụng</h3>${inp('Danh sách hiển thị ở trang chủ','d.settings.phanMem',{csv:1,hint:'Cách nhau bằng dấu phẩy'})}</div><div class="sec"><h3>Mức độ thành thạo</h3>${listEd('d.settings.kyNang',[{k:'ten',l:'Phần mềm / kỹ năng'},{k:'muc',l:'Mức độ',r:1}],'Kỹ năng')}</div><div class="sec"><h3>Kinh nghiệm</h3>${listEd('d.settings.kinhNghiem',[{k:'thoiGian',l:'Thời gian (vd. 2023 – nay)'},{k:'viTri',l:'Vị trí'},{k:'congTy',l:'Công ty'},{k:'moTa',l:'Mô tả',a:1}],'Công việc')}</div><div class="sec"><h3>Học vấn</h3>${listEd('d.settings.hocVan',[{k:'thoiGian',l:'Thời gian'},{k:'nganh',l:'Ngành học'},{k:'truong',l:'Trường'}],'Mục')}</div>`;
+ if(view==='profile')h=`<div class="hd"><h2>Hồ sơ &amp; <em>CV</em></h2></div><div class="sec"><h3>Thông tin chung</h3><div class="row2">${inp('Họ và tên','d.settings.ten')}${inp('Chức danh','d.settings.chucDanh')}</div>${inp('Giới thiệu bản thân','d.settings.gioiThieu',{area:1,rows:5})}${imgF('Ảnh đại diện','d.settings.anhDaiDien','ava','Ảnh chân dung tỉ lệ dọc đẹp nhất. Nếu bỏ trống, web hiển thị chữ cái đầu tên.')}<div class="f"><label>File CV (PDF)</label><div class="imgf"><span>${s.cv?'Đã có file CV':'Chưa có file CV'}</span><button class="btn sm" data-a="pickcv">${s.cv?'Đổi file':'Chọn file PDF'}</button>${s.cv?'<button class="btn sm ghost" data-a="clr" data-p="d.settings.cv">Xóa</button>':''}</div><p class="hint">Nút "Tải CV" trên web chỉ hiện khi đã có file.</p></div></div><div class="sec"><h3>Phần mềm sử dụng</h3>${inp('Danh sách hiển thị ở trang chủ','d.settings.phanMem',{csv:1,hint:'Cách nhau bằng dấu phẩy'})}</div><div class="sec"><h3>Kinh nghiệm</h3>${listEd('d.settings.kinhNghiem',[{k:'thoiGian',l:'Thời gian (vd. 2023 – nay)'},{k:'viTri',l:'Vị trí'},{k:'congTy',l:'Công ty'},{k:'moTa',l:'Mô tả',a:1}],'Công việc')}</div><div class="sec"><h3>Học vấn</h3>${listEd('d.settings.hocVan',[{k:'thoiGian',l:'Thời gian'},{k:'nganh',l:'Ngành học'},{k:'truong',l:'Trường'}],'Mục')}</div>`;
  if(view==='contact')h=`<div class="hd"><h2>Liên <em>hệ</em></h2></div><div class="sec"><h3>Thông tin liên hệ</h3><div class="row2">${inp('Email','d.settings.email',{type:'email'})}${inp('Điện thoại','d.settings.dienThoai')}${inp('Zalo','d.settings.zalo')}${inp('Khu vực / địa chỉ','d.settings.diaChi')}</div>${inp('Facebook (dán link)','d.settings.facebook',{ph:'https://facebook.com/...'})}${inp('Behance (dán link)','d.settings.behance',{ph:'https://behance.net/...'})}${inp('Instagram (dán link)','d.settings.instagram',{ph:'https://instagram.com/...'})}<p class="hint">Ô nào để trống thì web tự ẩn mục đó.</p></div>`;
+ if(view==='wm'){const w=s.banQuyen,B='d.settings.banQuyen.';h=`<div class="hd"><h2>Logo <em>bản quyền</em></h2></div><div class="sec"><h3>Tự động gắn logo lên ảnh</h3>${chk('Bật: tự động in logo lên ảnh khi đăng lên web',B+'bat')}<p class="hint" style="margin:-10px 0 24px">Logo được in thẳng vào file ảnh lúc bạn bấm "Đăng lên web", nên người tải ảnh về cũng thấy logo. Chỉ áp dụng cho ảnh mới tải lên. Ảnh đã đăng trước đó giữ nguyên; muốn đổi logo trên ảnh cũ, hãy tải lại ảnh gốc.</p><div class="f"><label>Logo</label><div class="imgf"><div class="pv wmpv"><img src="${esc(w.logo?imgUrl(w.logo):DEF_LOGO)}" alt=""></div><div class="acts"><button class="btn sm" data-a="wmlogo">Tải logo riêng</button>${w.logo?'<button class="btn sm ghost" data-a="wmdef">Dùng logo mặc định</button>':''}</div></div><p class="hint">${w.logo?'Đang dùng logo bạn tải lên.':'Đang dùng logo mặc định (biểu tượng ở góc trái web).'} Nên dùng file PNG nền trong suốt.</p></div>${sel('Màu logo',B+'mau',[['goc','Giữ màu gốc'],['trang','Trắng'],['den','Đen']])}${rng('Độ mờ (opacity)',B+'doMo',5,100)}${rng('Kích thước (so với chiều rộng ảnh)',B+'kichThuoc',4,40)}${rng('Khoảng cách tới mép ảnh',B+'leMep',0,12)}<div class="f"><label>Vị trí logo trên ảnh</label><div class="pos">${WMPOS.map(v=>`<button class="${w.viTri===v?'on':''}" data-a="wmpos" data-v="${v}" aria-label="${WMN[v[0]]==='giữa'&&WMN[v[1]]==='giữa'?'Chính giữa':'Góc '+WMN[v[0]]+' '+WMN[v[1]]}"><i></i></button>`).join('')}</div></div><div class="f"><label>Áp dụng cho</label>${chk('Thư viện ảnh',B+'thuVien')}${chk('Ảnh bìa dự án',B+'anhBia')}${chk('Ảnh mô hình trắng',B+'anhClay')}</div></div><div class="sec"><h3>Xem trước</h3><div class="wbg">${[['photo','Ảnh mẫu'],['light','Nền sáng'],['dark','Nền tối']].map(([v,t])=>`<button class="btn sm ghost${wmBg===v?' on':''}" data-a="wmbg" data-v="${v}">${t}</button>`).join('')}</div><canvas id="wmc" width="960" height="600"></canvas><p class="hint">Hình xem trước mô phỏng đúng vị trí, độ mờ và kích thước sẽ in lên ảnh.</p></div>`}
  if(view==='share'){const og=s.anhChiaSe||(data.projects.find(p=>p.anhBia)||{}).anhBia;h=`<div class="hd"><h2>Chia sẻ <em>link</em></h2></div><div class="sec"><h3>Ảnh hiện khi gửi link</h3><p class="mute" style="margin-bottom:18px">Khi bạn gửi link web qua Zalo, Messenger, email… khung tin nhắn sẽ hiện ảnh, tiêu đề và mô tả như bên dưới.</p>${imgF('Ảnh chia sẻ (tự cắt 1200 × 630)','d.settings.anhChiaSe','og','Nên chọn ảnh render đẹp nhất. Nếu bỏ trống, web dùng ảnh bìa của dự án đầu tiên.')}<div class="og"><div class="im">${og?`<img src="${esc(imgUrl(og))}" alt="">`:''}</div><div class="tx"><small>${esc(siteUrl().replace(/^https:\/\//,''))}</small><b>${esc(s.ten)} — ${esc(s.chucDanh)}</b>${esc(s.gioiThieuNgan||s.gioiThieu).slice(0,110)}</div></div><p class="hint" style="margin-top:18px">Zalo và Facebook lưu bản xem trước một thời gian. Nếu vừa đổi ảnh mà chưa thấy cập nhật, thêm <b>?v=2</b> vào cuối link khi gửi.</p></div>`}
- m.innerHTML=h;renderNav();sync();scrollTo(0,y);
+ m.innerHTML=h;renderNav();sync();scrollTo(0,y);if(view==='wm')wmPreview();
 }
+
+/* ============ Logo bản quyền ============ */
+let wmBg='photo';const imgCache=new Map();
+function loadImg(src){if(!imgCache.has(src))imgCache.set(src,new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}));return imgCache.get(src)}
+async function logoImg(w){try{return await loadImg(w.logo?imgUrl(w.logo):DEF_LOGO)}catch(e){return loadImg(DEF_LOGO)}}
+function tint(img,mau){const W0=img.naturalWidth||img.width||600,H0=img.naturalHeight||img.height||600,k=Math.min(1,800/Math.max(W0,H0)),c=document.createElement('canvas');c.width=Math.round(W0*k);c.height=Math.round(H0*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);if(mau!=='goc'){x.globalCompositeOperation='source-in';x.fillStyle=mau==='den'?'#000':'#fff';x.fillRect(0,0,c.width,c.height)}return c}
+function drawWM(x,W,H,lg,w){const lw=W*w.kichThuoc/100,lh=lw*lg.height/lg.width,m=W*w.leMep/100,r=w.viTri[0],c=w.viTri[1];const px=c==='l'?m:c==='r'?W-lw-m:(W-lw)/2,py=r==='t'?m:r==='b'?H-lh-m:(H-lh)/2;x.save();x.globalAlpha=Math.max(0,Math.min(1,w.doMo/100));x.drawImage(lg,px,py,lw,lh);x.restore()}
+function scene(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#9fb3c4');g.addColorStop(1,'#e8dfd0');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='#b9ad99';x.fillRect(W*.1,H*.42,W*.52,H*.4);x.fillStyle='#8b7e6a';x.fillRect(W*.3,H*.26,W*.56,H*.2);x.fillStyle='#f3e7c9';x.fillRect(W*.16,H*.5,W*.32,H*.2);x.fillRect(W*.36,H*.31,W*.4,H*.1);x.fillStyle='#262522';x.fillRect(W*.08,H*.41,W*.56,H*.012);x.fillStyle='#7d8a6a';x.fillRect(0,H*.82,W,H*.18)}
+async function wmPreview(){const c=$('#wmc');if(!c)return;const w=data.settings.banQuyen,lg=tint(await logoImg(w),w.mau),x=c.getContext('2d'),W=c.width,H=c.height;
+ if(wmBg==='light'){x.fillStyle='#e9e6e0';x.fillRect(0,0,W,H)}else if(wmBg==='dark'){x.fillStyle='#1d1c1a';x.fillRect(0,0,W,H)}else scene(x,W,H);
+ drawWM(x,W,H,lg,w)}
+async function bake(blob,lg,w){const bmp=await createImageBitmap(blob),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const x=c.getContext('2d');x.drawImage(bmp,0,0);drawWM(x,c.width,c.height,lg,w);const out=await new Promise(r=>c.toBlob(r,blob.type,.9));return out&&out.type===blob.type?out:blob}
+async function prepWM(files){
+ const w=data.settings.banQuyen;if(!w||!w.bat)return 0;
+ const gal=new Set(),cov=new Set(),cl=new Set();data.projects.forEach(p=>{(p.thuVien||[]).forEach(v=>gal.add(v));cov.add(p.anhBia);cl.add(p.anhClay)});
+ const todo=files.filter(([k,f])=>/^image\//.test(f.blob.type)&&((w.thuVien&&gal.has(k))||(w.anhBia&&cov.has(k))||(w.anhClay&&cl.has(k))));
+ if(!todo.length)return 0;
+ const lg=tint(await logoImg(w),w.mau);for(const [,f] of todo)f.out=await bake(f.blob,lg,w);return todo.length}
 
 /* ============ Trình sửa dự án ============ */
 function openEditor(i){
@@ -230,7 +266,7 @@ function drawer(){
  let d=$('#dr');if(!d){d=document.createElement('div');d.id='dr';document.body.append(d);document.body.style.overflow='hidden'}
  const cats=[...new Set([...data.projects.map(p=>p.loai),'Kiến trúc','Nội thất','Thương mại','Ngoại thất','Cảnh quan','Animation'].filter(Boolean))];
  const keep=d.firstElementChild?d.firstElementChild.scrollTop:0;
- d.innerHTML=`<div><div class="dh"><h3 style="font-size:30px">${editIdx<0?'Dự án mới':'Sửa dự án'}</h3><button class="ib" data-a="dclose" aria-label="Đóng">✕</button></div><div class="db">
+ d.innerHTML=`<div><div class="dh"><h3 style="font-size:24px">${editIdx<0?'Dự án mới':'Sửa dự án'}</h3><button class="ib" data-a="dclose" aria-label="Đóng">✕</button></div><div class="db">
  ${inp('Tên dự án *','e.ten',{ph:'Ví dụ: Biệt thự ven hồ'})}
  <div class="row2">${inp('Loại hình','e.loai',{list:'cats',ph:'Kiến trúc, Nội thất…'})}${inp('Năm','e.nam')}${inp('Địa điểm','e.diaDiem')}${inp('Diện tích','e.dienTich',{ph:'420 m²'})}</div>
  <datalist id="cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
@@ -265,6 +301,7 @@ document.addEventListener('input',e=>{
  if(p==='e.ten'&&editing._new&&!editing._touched){editing.slug=slugify(v);const si=document.querySelector('[data-p="e.slug"]');if(si)si.value=editing.slug;const sg=$('#sg');if(sg)sg.textContent=editing.slug}
  if(p==='e.slug'){editing._touched=1;const sg=$('#sg');if(sg)sg.textContent=slugify(v)}
  if(p.startsWith('d.'))sync();
+ if(p.startsWith('d.settings.banQuyen'))wmPreview();
 });
 document.addEventListener('focusout',e=>{if(e.target.dataset?.p==='e.slug'){editing.slug=slugify(e.target.value);e.target.value=editing.slug}});
 document.addEventListener('click',async e=>{
@@ -287,6 +324,10 @@ document.addEventListener('click',async e=>{
  else if(a==='clr'){set(D.p,'');redraw()}
  else if(a==='pick'){const f=await chooser('image/*');if(!f.length)return;b.disabled=true;const r=await addImgs([f[0]],IMGO[D.o]);if(r[0])set(D.p,r[0]);redraw()}
  else if(a==='gadd'){const f=await chooser('image/*',true);if(!f.length)return;b.disabled=true;b.textContent='Đang xử lý ảnh…';const r=await addImgs(f,IMGO.main);editing.thuVien.push(...r);drawer()}
+ else if(a==='wmpos'){data.settings.banQuyen.viTri=D.v;render()}
+ else if(a==='wmbg'){wmBg=D.v;render()}
+ else if(a==='wmdef'){data.settings.banQuyen.logo='';render()}
+ else if(a==='wmlogo'){const f=await chooser('image/png,image/webp,image/svg+xml,image/jpeg');if(!f[0])return;try{const u=URL.createObjectURL(f[0]),im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}),w0=im.naturalWidth||600,h0=im.naturalHeight||600,k=Math.min(1,800/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/png')),path=`uploads/logo-${rnd()}.png`;pending.set(path,{blob,url:URL.createObjectURL(blob)});data.settings.banQuyen.logo=path;render()}catch(e){toast('Không đọc được file logo. Hãy dùng PNG hoặc SVG.',1)}}
  else if(a==='pickcv'){const f=await chooser('application/pdf');if(!f[0])return;if(f[0].size>25e6){toast('File CV quá lớn (tối đa 25 MB).',1);return}const path=`uploads/cv-${rnd()}.pdf`;pending.set(path,{blob:f[0],url:URL.createObjectURL(f[0])});data.settings.cv=path;render()}
 });
 addEventListener('beforeunload',e=>{if(data&&dirty()){e.preventDefault();e.returnValue=''}});
@@ -312,7 +353,8 @@ async function publish(){
   else{
    const R=rp(),br=cfg.branch;say('Đọc trạng thái hiện tại…');
    const ref=await gh(`${R}/git/ref/heads/${br}`),head=ref.object.sha,com=await gh(`${R}/git/commits/${head}`),tree=[];
-   let n=0;for(const [path,f] of files){say(`Tải lên ${++n}/${files.length}: ${path.replace('uploads/','')}`);const bl=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:await blobB64(f.blob),encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
+   say('Gắn logo bản quyền…');const nw=await prepWM(files);
+   let n=0;for(const [path,f] of files){say(`Tải lên ${++n}/${files.length}: ${path.replace('uploads/','')}`);const bl=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:await blobB64(f.out||f.blob),encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
    say('Lưu nội dung…');
    const jb=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:json,encoding:'utf-8'})});tree.push({path:'content/site.json',mode:'100644',type:'blob',sha:jb.sha});
    try{const ix=await gh(`${R}/contents/index.html?ref=${encodeURIComponent(br)}`),old=b64dec(ix.content),nw=patchHtml(old);if(nw!==old){const ib=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:nw,encoding:'utf-8'})});tree.push({path:'index.html',mode:'100644',type:'blob',sha:ib.sha})}}catch(e){if(e.status!==404)console.warn(e)}
