@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "ten": "Đoàn Phú Tiến",
+    "chucDanh": "Kiến trúc sư · Diễn họa 3D kiến trúc & nội thất",
+    "heroDong1": "Kiến trúc",
+    "heroDong2": "của",
+    "heroNghieng": "ánh sáng.",
+    "gioiThieuNgan": "Kiến trúc sư, diễn họa 3D kiến trúc và nội thất. Tôi tạo nên những hình ảnh chân thực, để ý tưởng được nhìn thấy trước khi được xây dựng.",
+    "tuDoc": [
+      "Không gian",
+      "Ánh sáng",
+      "Vật liệu"
+    ],
+    "gioiThieu": "Kiến trúc sư và nhà thiết kế nội thất, tập trung vào diễn họa 3D chân thực cho nhà ở, biệt thự và không gian thương mại. Mỗi hình ảnh là sự cân bằng giữa ánh sáng, vật liệu và cảm xúc của không gian.",
+    "email": "email-cua-ban@gmail.com",
+    "dienThoai": "09xx xxx xxx",
+    "zalo": "09xx xxx xxx",
+    "facebook": "",
+    "behance": "",
+    "instagram": "",
+    "diaChi": "Việt Nam",
+    "cv": "",
+    "anhDaiDien": "",
+    "phanMem": [
+      "SketchUp",
+      "V-Ray",
+      "Enscape",
+      "D5 Render",
+      "Lumion",
+      "AutoCAD",
+      "Photoshop"
+    ],
+    "kyNang": [
+      {
+        "ten": "SketchUp",
+        "muc": 95
+      },
+      {
+        "ten": "V-Ray",
+        "muc": 88
+      },
+      {
+        "ten": "Enscape",
+        "muc": 85
+      },
+      {
+        "ten": "D5 Render",
+        "muc": 80
+      },
+      {
+        "ten": "AutoCAD",
+        "muc": 85
+      },
+      {
+        "ten": "Photoshop",
+        "muc": 80
+      }
+    ],
+    "kinhNghiem": [
+      {
+        "thoiGian": "2023 – nay",
+        "viTri": "Kiến trúc sư · Diễn họa 3D",
+        "congTy": "Tên công ty",
+        "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."
+      },
+      {
+        "thoiGian": "2020 – 2023",
+        "viTri": "Thiết kế nội thất",
+        "congTy": "Tên công ty",
+        "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."
+      }
+    ],
+    "hocVan": [
+      {
+        "thoiGian": "2015 – 2020",
+        "nganh": "Kiến trúc",
+        "truong": "Tên trường"
+      }
+    ],
+    "quyTrinh": [
+      {
+        "ten": "Tiếp nhận ý tưởng",
+        "moTa": "Trao đổi brief, bản vẽ, phong cách mong muốn và tiến độ."
+      },
+      {
+        "ten": "Dựng mô hình 3D",
+        "moTa": "Dựng hình chính xác theo hồ sơ thiết kế, chốt bố cục và góc camera."
+      },
+      {
+        "ten": "Vật liệu & ánh sáng",
+        "moTa": "Hoàn thiện vật liệu, cây xanh, đồ rời và kịch bản ánh sáng ngày, đêm."
+      },
+      {
+        "ten": "Render & hậu kỳ",
+        "moTa": "Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."
+      }
+    ],
+    "anhChiaSe": ""
+  },
+  "projects": []
+}

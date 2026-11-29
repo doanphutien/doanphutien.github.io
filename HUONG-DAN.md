@@ -1,0 +1,42 @@
+# Hướng dẫn đưa web lên mạng và tự đăng dự án
+
+Địa chỉ web sau khi xong: **https://doanphutien.github.io**
+Trang quản trị: **https://doanphutien.github.io/admin/**
+
+## Phần 1. Làm một lần: đưa web lên GitHub Pages
+
+1. Vào https://github.com/signup tạo tài khoản. **Tên người dùng (username) phải là `doanphutien`** để có địa chỉ `doanphutien.github.io`.
+2. Đăng nhập, bấm dấu **+** góc phải trên → **New repository**.
+   - Repository name: `doanphutien.github.io` (đúng từng chữ, viết thường).
+   - Chọn **Public**. Bấm **Create repository**.
+3. Trong kho vừa tạo, bấm **uploading an existing file**. Mở thư mục `G:\web porfolio` trên máy, chọn **toàn bộ file và thư mục bên trong** (`index.html`, `favicon.svg`, `.nojekyll`, thư mục `admin`, `content`, `uploads`) rồi kéo thả vào trang GitHub.
+   - Nếu GitHub không nhận thư mục rỗng `uploads`, bạn bỏ qua. Khi đăng ảnh đầu tiên, thư mục sẽ tự được tạo.
+4. Kéo xuống cuối, bấm **Commit changes**.
+5. Vào **Settings → Pages**. Ở mục *Build and deployment*, chọn **Source: Deploy from a branch**, **Branch: main**, thư mục **/ (root)**, bấm **Save**.
+6. Đợi 1–2 phút rồi mở https://doanphutien.github.io. Web đã chạy.
+
+## Phần 2. Làm một lần: tạo mã truy cập cho trang quản trị
+
+Mã này (token) cho phép trang quản trị lưu dự án vào kho của bạn.
+
+1. Mở https://github.com/settings/personal-access-tokens/new
+2. **Token name:** `quan-tri-web`. **Expiration:** chọn thời hạn dài nhất.
+3. **Repository access:** chọn *Only select repositories*, rồi chọn `doanphutien.github.io`.
+4. **Permissions → Repository permissions → Contents:** chọn **Read and write**.
+5. Bấm **Generate token**. Sao chép mã bắt đầu bằng `github_pat_` (chỉ hiện một lần, hãy lưu lại ở nơi an toàn).
+
+## Phần 3. Đăng dự án
+
+1. Mở https://doanphutien.github.io/admin/ , dán token, bấm **Đăng nhập**.
+2. Mục **Dự án → Thêm dự án**: nhập tên, thông tin, mô tả, chọn ảnh bìa, ảnh mô hình trắng (nếu có), thư viện ảnh → **Xong**.
+3. Mục **Trang chủ / Hồ sơ & CV / Liên hệ / Chia sẻ link**: sửa thông tin cá nhân, tải ảnh đại diện, CV PDF, ảnh hiện khi gửi link.
+4. Bấm **Đăng lên web** (góc phải trên). Sau 1–2 phút web tự cập nhật.
+
+Ảnh được tự nén sang WebP và thu nhỏ cạnh dài tối đa 2400px, nên cứ chọn ảnh gốc chất lượng cao.
+
+## Lưu ý
+
+- Token chỉ có quyền với đúng kho này. Dùng máy lạ thì nhớ bấm **Đăng xuất**. Nếu nghi lộ token, vào GitHub xóa token và tạo mã mới.
+- Gửi link cho từng dự án: bấm **Chép link** ở danh sách dự án.
+- Zalo, Facebook lưu bản xem trước link một thời gian. Vừa đổi ảnh chia sẻ mà chưa thấy mới, thêm `?v=2` vào cuối link.
+- Sau này muốn dùng tên miền riêng (vd. `doanphutien.com`): mua tên miền, vào **Settings → Pages → Custom domain** và làm theo hướng dẫn của GitHub. Web giữ nguyên.
