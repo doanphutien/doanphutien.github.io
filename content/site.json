@@ -118,6 +118,22 @@
         "uploads/mx1kv9plv005.webp",
         "uploads/mx1kv9rm5efz.webp"
       ]
+    },
+    {
+      "slug": "fgfdg",
+      "ten": "fgfdg",
+      "loai": "Nội thất",
+      "diaDiem": "dfgdfg",
+      "nam": "2026",
+      "dienTich": "",
+      "phanMem": "",
+      "noiBat": true,
+      "moTa": "dfgdfg",
+      "anhBia": "uploads/mx21x0nrabld.webp",
+      "anhClay": "uploads/mx21x2uhjzmh.webp",
+      "thuVien": [
+        "uploads/mx21x5olzfpg.webp"
+      ]
     }
   ]
 }
