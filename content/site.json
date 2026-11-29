@@ -28,32 +28,6 @@
       "AutoCAD",
       "Photoshop"
     ],
-    "kyNang": [
-      {
-        "ten": "SketchUp",
-        "muc": 80
-      },
-      {
-        "ten": "V-Ray",
-        "muc": 88
-      },
-      {
-        "ten": "Enscape",
-        "muc": 85
-      },
-      {
-        "ten": "D5 Render",
-        "muc": 80
-      },
-      {
-        "ten": "AutoCAD",
-        "muc": 85
-      },
-      {
-        "ten": "Photoshop",
-        "muc": 80
-      }
-    ],
     "kinhNghiem": [
       {
         "thoiGian": "2023 – nay",
@@ -93,7 +67,45 @@
         "moTa": "Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."
       }
     ],
-    "anhChiaSe": "uploads/mx21t20pwqlt.jpg"
+    "anhChiaSe": "uploads/mx21t20pwqlt.jpg",
+    "kyNang": [
+      {
+        "ten": "SketchUp",
+        "muc": 80
+      },
+      {
+        "ten": "V-Ray",
+        "muc": 88
+      },
+      {
+        "ten": "Enscape",
+        "muc": 85
+      },
+      {
+        "ten": "D5 Render",
+        "muc": 80
+      },
+      {
+        "ten": "AutoCAD",
+        "muc": 85
+      },
+      {
+        "ten": "Photoshop",
+        "muc": 80
+      }
+    ],
+    "banQuyen": {
+      "bat": true,
+      "logo": "",
+      "mau": "trang",
+      "doMo": 25,
+      "kichThuoc": 5,
+      "leMep": 3,
+      "viTri": "bc",
+      "thuVien": true,
+      "anhBia": true,
+      "anhClay": false
+    }
   },
   "projects": [
     {
