@@ -37,6 +37,14 @@ Mã này (token) cho phép trang quản trị lưu dự án vào kho của bạn
 ## Lưu ý
 
 - Token chỉ có quyền với đúng kho này. Dùng máy lạ thì nhớ bấm **Đăng xuất**. Nếu nghi lộ token, vào GitHub xóa token và tạo mã mới.
-- Gửi link cho từng dự án: bấm **Chép link** ở danh sách dự án.
+- Gửi link cho từng dự án: bấm **Chép link** ở danh sách dự án. Link có dạng `doanphutien.github.io/du-an/ten-du-an/`. Link cũ dạng `#du-an-...` vẫn mở được.
 - Zalo, Facebook lưu bản xem trước link một thời gian. Vừa đổi ảnh chia sẻ mà chưa thấy mới, thêm `?v=2` vào cuối link.
 - Sau này muốn dùng tên miền riêng (vd. `doanphutien.com`): mua tên miền, vào **Settings → Pages → Custom domain** và làm theo hướng dẫn của GitHub. Web giữ nguyên.
+
+## Cập nhật bản nâng cấp (11/2026)
+
+- Mỗi lần bấm **Đăng lên web**, trang quản trị tự tạo: ảnh thu nhỏ (web tải nhanh), trang riêng cho từng dự án, `sitemap.xml`, `robots.txt` để Google tìm thấy web.
+- Dự án có thêm các mục không bắt buộc: **Mặt bằng & bản vẽ**, **Vật liệu**, **Ảnh thực tế**.
+- Hồ sơ có thêm **Triết lý thiết kế** và **Lĩnh vực chuyên môn**.
+- **Form liên hệ** gửi qua dịch vụ miễn phí FormSubmit: lần đầu hãy tự gửi thử một lời nhắn ở trang Liên hệ, rồi bấm **Activate Form** trong email xác nhận gửi về hộp thư.
+- Để Google lập chỉ mục nhanh hơn: vào https://search.google.com/search-console , thêm `https://doanphutien.github.io/`, xác minh, rồi gửi sitemap `sitemap.xml`.
