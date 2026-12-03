@@ -162,12 +162,18 @@ body.ready .reveal{clip-path:inset(0)}
 /* danh sách dự án */
 .pt{font-size:clamp(36px,6vw,88px);letter-spacing:-.035em}
 .lead{color:var(--mute);max-width:58ch;font-size:17px;margin-top:20px}
-.filters{display:flex;flex-wrap:wrap;gap:4px clamp(20px,3vw,40px);margin:44px 0 44px;padding:10px 0;border-block:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:4px clamp(20px,3vw,40px);margin:44px 0 0;padding:10px 0;border-block:1px solid var(--line)}
 .filters button{font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:0;transition:color .4s,gap .5s var(--ease)}
 .filters button::before{content:'';width:0;height:1px;background:currentColor;transition:width .5s var(--ease)}
 .filters button:hover,.filters button.act{color:var(--ink)}
 .filters button.act{gap:14px}.filters button.act::before{width:28px}
-.filters sup{font-size:10px;margin-left:6px;opacity:.6}
+.filters sup,.subf sup{font-size:10px;margin-left:6px;opacity:.6}
+.filters{margin-bottom:0}
+.subf{display:flex;flex-wrap:wrap;gap:8px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .5s var(--ease);margin:0 0 44px}
+.subf.on{max-height:240px;opacity:1;margin:18px 0 44px}
+.subf button{font:inherit;font-size:13.5px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.subf button:hover{border-color:var(--ink);color:var(--ink)}
+.subf button.act{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,3vw,44px)}
 .plist .ph{aspect-ratio:3/2}
 .plist .card:nth-child(even){margin-top:clamp(0px,6vw,90px)}
@@ -374,17 +380,18 @@ const DEMO={settings:{
  chuyenMon:['Diễn họa 3D kiến trúc','Thiết kế nội thất nhà ở','Không gian thương mại','Phối cảnh ngoại thất'],
  tuDoc:['Không gian','Ánh sáng','Vật liệu'],
  gioiThieu:'Kiến trúc sư và nhà thiết kế nội thất, tập trung vào diễn họa 3D chân thực cho nhà ở, biệt thự và không gian thương mại.',
+ danhMuc:[{ten:'Kiến trúc',theLoai:['Nhà phố','Villa (biệt thự)','Nhà mái Nhật']},{ten:'Nội thất',theLoai:['Hiện đại','Tân cổ điển']},{ten:'Thương mại',theLoai:[]}],
  email:'email-cua-ban@gmail.com',dienThoai:'09xx xxx xxx',zalo:'09xx xxx xxx',facebook:'',behance:'',instagram:'',diaChi:'Việt Nam',formEmail:'',cv:'',anhDaiDien:'',
  phanMem:['SketchUp','V-Ray','3ds Max','AutoCAD','Photoshop'],
  kinhNghiem:[{thoiGian:'2023 – nay',viTri:'Kiến trúc sư · Diễn họa 3D',congTy:'Tên công ty',moTa:'Mô tả ngắn công việc, loại dự án và vai trò.'}],
  hocVan:[{thoiGian:'2015 – 2020',nganh:'Kiến trúc',truong:'Tên trường'}],
  quyTrinh:[{ten:'Tiếp nhận ý tưởng',moTa:'Trao đổi brief, bản vẽ, phong cách và tiến độ.'},{ten:'Dựng mô hình 3D',moTa:'Dựng hình chính xác theo hồ sơ thiết kế.'},{ten:'Vật liệu & ánh sáng',moTa:'Hoàn thiện vật liệu và kịch bản ánh sáng.'},{ten:'Render & hậu kỳ',moTa:'Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao.'}]
 },projects:[
- {slug:'biet-thu-ven-ho',ten:'Biệt thự ven hồ',loai:'Kiến trúc',diaDiem:'Đà Lạt, Lâm Đồng',nam:'2026',dienTich:'420 m²',phanMem:'SketchUp, V-Ray',noiBat:true,moTa:'Ngôi nhà nghỉ dưỡng hai tầng mở về phía mặt hồ, khối tầng trên ốp gỗ vươn ra như một ban công lớn đón nắng chiều.\nPhương án diễn họa tập trung vào khoảnh khắc chạng vạng, khi ánh đèn ấm trong nhà đối lập với bầu trời lạnh.',anhBia:'demo:ext:0:0',anhClay:'demo:ext:0:0:clay',thuVien:['demo:ext:0:1','demo:ext:0:2','demo:int:0:0','demo:int:0:1'],banVe:['demo:plan:0','demo:plan:1'],vatLieu:'Đá travertine — ốp tường ngoài\nGỗ sồi tự nhiên — sàn, trần\nKính hộp Low-E — mặt đứng hướng hồ',anhThucTe:[]},
- {slug:'penthouse-toi-gian',ten:'Penthouse tối giản',loai:'Nội thất',diaDiem:'TP. Hồ Chí Minh',nam:'2026',dienTich:'180 m²',phanMem:'SketchUp, Enscape',noiBat:true,moTa:'Không gian sinh hoạt liền mạch với khung kính lớn, bảng màu trắng ấm và gỗ sồi sáng.',anhBia:'demo:int:1:0',anhClay:'',thuVien:['demo:int:1:1','demo:int:1:2']},
- {slug:'nha-pho-hien-dai',ten:'Nhà phố hiện đại 5×20',loai:'Kiến trúc',diaDiem:'Biên Hòa, Đồng Nai',nam:'2025',dienTich:'5 × 20 m',phanMem:'SketchUp, D5 Render',noiBat:true,moTa:'Mặt tiền ba tầng với lam gỗ che nắng và khối kính lùi vào tạo chiều sâu.',anhBia:'demo:ext:2:0',thuVien:['demo:ext:2:1']},
+ {slug:'biet-thu-ven-ho',ten:'Biệt thự ven hồ',loai:'Kiến trúc',theLoai:'Villa (biệt thự)',diaDiem:'Đà Lạt, Lâm Đồng',nam:'2026',dienTich:'420 m²',phanMem:'SketchUp, V-Ray',noiBat:true,moTa:'Ngôi nhà nghỉ dưỡng hai tầng mở về phía mặt hồ, khối tầng trên ốp gỗ vươn ra như một ban công lớn đón nắng chiều.\nPhương án diễn họa tập trung vào khoảnh khắc chạng vạng, khi ánh đèn ấm trong nhà đối lập với bầu trời lạnh.',anhBia:'demo:ext:0:0',anhClay:'demo:ext:0:0:clay',thuVien:['demo:ext:0:1','demo:ext:0:2','demo:int:0:0','demo:int:0:1'],banVe:['demo:plan:0','demo:plan:1'],vatLieu:'Đá travertine — ốp tường ngoài\nGỗ sồi tự nhiên — sàn, trần\nKính hộp Low-E — mặt đứng hướng hồ',anhThucTe:[]},
+ {slug:'penthouse-toi-gian',ten:'Penthouse tối giản',loai:'Nội thất',theLoai:'Hiện đại',diaDiem:'TP. Hồ Chí Minh',nam:'2026',dienTich:'180 m²',phanMem:'SketchUp, Enscape',noiBat:true,moTa:'Không gian sinh hoạt liền mạch với khung kính lớn, bảng màu trắng ấm và gỗ sồi sáng.',anhBia:'demo:int:1:0',anhClay:'',thuVien:['demo:int:1:1','demo:int:1:2']},
+ {slug:'nha-pho-hien-dai',ten:'Nhà phố hiện đại 5×20',loai:'Kiến trúc',theLoai:'Nhà phố',diaDiem:'Biên Hòa, Đồng Nai',nam:'2025',dienTich:'5 × 20 m',phanMem:'SketchUp, D5 Render',noiBat:true,moTa:'Mặt tiền ba tầng với lam gỗ che nắng và khối kính lùi vào tạo chiều sâu.',anhBia:'demo:ext:2:0',thuVien:['demo:ext:2:1']},
  {slug:'quan-ca-phe-moc',ten:'Quán cà phê Mộc',loai:'Thương mại',diaDiem:'Hội An',nam:'2025',dienTich:'95 m²',noiBat:true,moTa:'Không gian cà phê ấm áp với tường vôi, sàn gỗ và đèn mây tre.',anhBia:'demo:int:3:0',thuVien:['demo:int:3:1']},
- {slug:'phong-ngu-japandi',ten:'Phòng ngủ Japandi',loai:'Nội thất',diaDiem:'Hà Nội',nam:'2024',dienTich:'28 m²',noiBat:false,moTa:'Phòng ngủ master tông be, gỗ tự nhiên và ánh sáng dịu.',anhBia:'demo:int:4:0',thuVien:[]}
+ {slug:'phong-ngu-japandi',ten:'Phòng ngủ Japandi',loai:'Nội thất',theLoai:'Tân cổ điển',diaDiem:'Hà Nội',nam:'2024',dienTich:'28 m²',noiBat:false,moTa:'Phòng ngủ master tông be, gỗ tự nhiên và ánh sáng dịu.',anhBia:'demo:int:4:0',thuVien:[]}
 ]};
 /* Ảnh minh họa vẽ bằng SVG cho bản xem thử */
 const PAL=[{wall:'#ddd6cb',wall2:'#c9c0b2',floor:'#a8977f',sofa:'#8a8378',acc:'#8c7f6c',sky1:'#c3c8cc',sky2:'#ece8e1',plant:'#6b7256',glow:'#f5ead8',ground:'#cbc3b5',facade:'#d9d1c3',wood:'#b3a48e',tree:'#5f6650',water:'#a3a39a',hill:'#c2c0b8'},{wall:'#efece7',wall2:'#dedad2',floor:'#bfae96',sofa:'#d8d1c4',acc:'#3a3733',sky1:'#cfd5d8',sky2:'#f2f0ec',plant:'#5d6b50',glow:'#fbf3e4',ground:'#bdb8a6',facade:'#f1eee8',wood:'#a89276',tree:'#566149',water:'#b3b8b2',hill:'#c9ccc6'},{wall:'#3a3632',wall2:'#2b2825',floor:'#4a3726',sofa:'#6b5a48',acc:'#c9935a',sky1:'#111827',sky2:'#3d4263',plant:'#2c3f2b',glow:'#ffb766',ground:'#262b22',facade:'#cfc8bc',wood:'#5e4430',tree:'#161f17',water:'#2a4554',hill:'#23273a'},{wall:'#e4dccd',wall2:'#d0c5b2',floor:'#9e8466',sofa:'#7d8370',acc:'#a07a5c',sky1:'#a9c0cc',sky2:'#f3e8d6',plant:'#4f6a47',glow:'#f8e3c0',ground:'#cdbfa3',facade:'#ece4d6',wood:'#9c7d5c',tree:'#3f5b3f',water:'#7fa8b0',hill:'#9aab9e'},{wall:'#e7e1d7',wall2:'#d6cdbf',floor:'#c4a57f',sofa:'#b9ae9d',acc:'#5b5348',sky1:'#c4d2d8',sky2:'#f5f0e7',plant:'#56704d',glow:'#fff0d8',ground:'#a9b08f',facade:'#f1ece4',wood:'#a8835c',tree:'#4a5f44',water:'#9fc4cc',hill:'#b9c2bd'}];
@@ -421,7 +428,10 @@ function pic(p,alt,o={}){if(!p)return'';const t=TH[p],full=url(p);let a=`alt="${
 const lines=s=>String(s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
 const arr=v=>Array.isArray(v)?v.filter(Boolean):[];
 const yearOf=p=>p.nam?String(p.nam):'';
-const metaLine=p=>[p.loai,p.diaDiem,yearOf(p)].filter(Boolean);
+const metaLine=p=>[p.loai,p.theLoai,p.diaDiem,yearOf(p)].filter(Boolean);
+/* Thứ tự mục theo Danh mục trong trang quản trị; chỉ mục đang có dự án */
+const catList=()=>{const used=new Set(P.map(p=>p.loai).filter(Boolean)),dm=arr(S.danhMuc).map(c=>c.ten).filter(c=>used.has(c));return [...dm,...[...used].filter(c=>!dm.includes(c))]};
+const subList=c=>{const used=new Set(P.filter(p=>p.loai===c).map(p=>p.theLoai).filter(Boolean)),dm=(arr(S.danhMuc).find(x=>x.ten===c)||{}).theLoai||[];return [...dm.filter(t=>used.has(t)),...[...used].filter(t=>!dm.includes(t))]};
 const altOf=(p,i)=>[p.ten,p.loai,p.diaDiem].filter(Boolean).join(' – ')+(i?` – ảnh ${i}`:'');
 const digits=s=>String(s||'').replace(/\D/g,'');
 
@@ -447,7 +457,7 @@ $('#theme').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'l
 $('#burger').addEventListener('click',()=>{const o=document.body.classList.toggle('menu');$('#burger').setAttribute('aria-expanded',o)});
 
 /* ================= Khối dùng chung ================= */
-const card=(p,sizes)=>`${lk('du-an/'+p.slug,`<div class="ph">${pic(p.anhBia,altOf(p),{sizes})}</div><div class="cap"><h3>${esc(p.ten)}</h3><span>${esc([p.loai,yearOf(p)].filter(Boolean).join(' · '))}</span></div>`,'card rv',` data-cat="${esc(p.loai)}"`)}`;
+const card=(p,sizes)=>`${lk('du-an/'+p.slug,`<div class="ph">${pic(p.anhBia,altOf(p),{sizes})}</div><div class="cap"><h3>${esc(p.ten)}</h3><span>${esc([p.theLoai||p.loai,yearOf(p)].filter(Boolean).join(' · '))}</span></div>`,'card rv',` data-cat="${esc(p.loai)}"`)}`;
 function contacts(full){
  const z=digits(S.zalo),t=digits(S.dienThoai),r=[];
  if(S.email)r.push(['Email',`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`]);
@@ -466,7 +476,7 @@ const ring=t=>`<svg viewBox="0 0 140 140" aria-hidden="true"><defs><path id="rc"
 const plus='<svg class="plus" viewBox="0 0 145 112" aria-hidden="true"><defs><pattern id="pp" width="23.5" height="27" patternUnits="userSpaceOnUse"><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="145" height="112" fill="url(#pp)"/></svg>';
 function home(){
  const feat=P.filter(p=>p.noiBat&&p.anhBia);slides=(feat.length?feat:P.filter(p=>p.anhBia)).slice(0,6);
- const cats=[...new Set(P.map(p=>p.loai).filter(Boolean))],s0=slides[0]||{},s1=slides[1%Math.max(1,slides.length)]||{};
+ const cats=catList(),s0=slides[0]||{},s1=slides[1%Math.max(1,slides.length)]||{};
  const l2=[S.heroDong2,S.heroNghieng].some(Boolean);
  const featured=(feat.length?feat:P).slice(0,4);
  const spec=arr(S.chuyenMon);
@@ -491,15 +501,16 @@ function startHero(){
 }
 
 /* ================= Danh sách dự án ================= */
-const PAGE=10;let shown=PAGE,cat='';
+const PAGE=10;let shown=PAGE,cat='',sub='';
 function list(){
- const cats=[...new Set(P.map(p=>p.loai).filter(Boolean))];
+ const cats=catList(),one=cats.length===1&&subList(cats[0]).length>1;
  return `<section class="band top"><div class="wrap"><h1 class="pt rv">Các <em>dự án</em></h1><p class="lead rv">Tuyển chọn các dự án kiến trúc, nội thất và diễn họa 3D.</p>
- ${cats.length>1?`<div class="filters rv" role="group" aria-label="Lọc theo loại công trình"><button data-c="" aria-pressed="true" class="act">Tất cả<sup>${P.length}</sup></button>${cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${P.filter(p=>p.loai===c).length}</sup></button>`).join('')}</div>`:'<div style="height:48px"></div>'}
+ ${cats.length>1||one?`<div class="filters rv" role="group" aria-label="Lọc theo hạng mục"><button data-c="" aria-pressed="true" class="act">Tất cả<sup>${P.length}</sup></button>${cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${P.filter(p=>p.loai===c).length}</sup></button>`).join('')}</div><div class="subf" id="subf" role="group" aria-label="Lọc theo thể loại"></div>`:'<div style="height:48px"></div>'}
  ${P.length?'<div class="plist" id="plist"></div><div class="more" id="more"></div>':'<p class="empty-note">Các dự án sẽ sớm được cập nhật tại đây.</p>'}</div></section>`;
 }
 function fillList(anim){
- const box=$('#plist');if(!box)return;const items=P.filter(p=>!cat||p.loai===cat);
+ const box=$('#plist');if(!box)return;const items=P.filter(p=>(!cat||p.loai===cat)&&(!sub||p.theLoai===sub));
+ const sf=$('#subf');if(sf){const subs=cat?subList(cat):[];sf.innerHTML=subs.length>1?[['','Tất cả '+cat.toLowerCase()],...subs.map(t=>[t,t])].map(([v,t])=>`<button data-s="${esc(v)}" aria-pressed="${sub===v}" class="${sub===v?'act':''}">${esc(t)}${v?`<sup>${P.filter(p=>p.loai===cat&&p.theLoai===v).length}</sup>`:''}</button>`).join(''):'';sf.classList.toggle('on',subs.length>1)}
  box.innerHTML=items.slice(0,shown).map(p=>`${lk('du-an/'+p.slug,`<div class="ph">${pic(p.anhBia,altOf(p),{sizes:'(max-width:760px) 92vw, 46vw'})}</div><div class="cap"><h3>${esc(p.ten)}</h3></div><div class="pmeta">${metaLine(p).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`,'card'+(anim?' pop':' rv'),` data-cat="${esc(p.loai)}"`)}`).join('');
  const m=$('#more');m.innerHTML=items.length>shown?`<button class="btn" id="morebtn">Xem thêm dự án (${items.length-shown})</button>`:'';
  if(!anim)$$('#plist .rv').forEach(el=>io.observe(el));
@@ -511,7 +522,7 @@ function detail(slug){
  const i=P.findIndex(p=>p.slug===slug);if(i<0)return null;const p=P[i],pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
  const persp=arr(p.thuVien),plans=arr(p.banVe),real=arr(p.anhThucTe),mats=lines(p.vatLieu);
  gal=[];const gi=(src,cap)=>{gal.push([src,cap]);return gal.length-1};
- const meta=[['Loại công trình',p.loai],['Địa điểm',p.diaDiem],['Năm thực hiện',p.nam],['Diện tích',p.dienTich],['Phần mềm',p.phanMem]].filter(x=>x[1]);
+ const meta=[['Hạng mục',p.loai],['Thể loại',p.theLoai],['Địa điểm',p.diaDiem],['Năm thực hiện',p.nam],['Diện tích',p.dienTich],['Phần mềm',p.phanMem]].filter(x=>x[1]);
  const shots=(list,label)=>list.map((g,j)=>{const k=gi(g,`${p.ten} — ${label} ${j+1}`);return `<button class="rv" data-i="${k}" aria-label="Phóng to ${label.toLowerCase()} ${j+1}">${pic(g,altOf(p,j+1),{sizes:j%3===0?'92vw':'(max-width:600px) 92vw, 46vw'})}</button>`}).join('');
  const st=(t,n)=>`<div class="head sec-t"><h2 class="rv">${t}</h2>${n?`<span class="mute lbl rv">${n}</span>`:''}</div>`;
  const pnItem=(q,lbl)=>lk('du-an/'+q.slug,`<div class="ph">${pic(q.anhBia,'',{sizes:'96px'})}</div><div><small>${lbl}</small><strong>${esc(q.ten)}</strong></div>`);
@@ -589,7 +600,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 let first=true,pendingCat='';
 function route(){
  const r=current();let v='home',html,title=S.ten+' — '+S.chucDanh,desc=cut(S.gioiThieuNgan||S.gioiThieu),og=S.anhChiaSe;
- if(r.startsWith('du-an/')){const p=P.find(x=>x.slug===r.slice(6));html=p&&detail(p.slug);if(html){v='detail';title=`${p.ten} — ${[p.loai,p.diaDiem].filter(Boolean).join(', ')} | ${S.ten}`;desc=cut(p.moTa||`${p.ten}: dự án ${p.loai||''} tại ${p.diaDiem||''}.`);og=p.anhBia}}
+ if(r.startsWith('du-an/')){const p=P.find(x=>x.slug===r.slice(6));html=p&&detail(p.slug);if(html){v='detail';title=`${p.ten} — ${[p.theLoai||p.loai,p.diaDiem].filter(Boolean).join(', ')} | ${S.ten}`;desc=cut(p.moTa||`${p.ten}: dự án ${p.loai||''} tại ${p.diaDiem||''}.`);og=p.anhBia}}
  if(!html&&r==='du-an'){html=list();v='list';title='Dự án kiến trúc & nội thất | '+S.ten;desc=cut(`Tuyển chọn ${P.length} dự án kiến trúc, nội thất và diễn họa 3D của ${S.ten}.`)}
  if(!html&&r==='ho-so'){html=cv();v='cv';title='Hồ sơ | '+S.ten;desc=cut(S.gioiThieu)}
  if(!html&&r==='lien-he'){html=contact();v='contact';title='Liên hệ | '+S.ten;desc=cut('Liên hệ '+S.ten+' để trao đổi về diễn họa 3D, thiết kế kiến trúc và nội thất.')}
@@ -601,14 +612,15 @@ function route(){
   document.body.classList.remove('menu');$('#burger').setAttribute('aria-expanded','false');
   window.scrollTo(0,0);
   if(v==='home')startHero();
-  if(v==='list'){cat=pendingCat;shown=PAGE;pendingCat='';const b=$$('.filters button').find(x=>x.dataset.c===cat);if(b)setFilter(b,true);else fillList()}
+  if(v==='list'){cat=pendingCat;sub='';shown=PAGE;pendingCat='';const b=$$('.filters button').find(x=>x.dataset.c===cat);if(b)setFilter(b,true);else fillList()}
   $$('#app .rv').forEach(el=>io.observe(el));onScroll();
   app.classList.remove('out');
   if(!first)app.focus({preventScroll:true});
  };
  if(first||reduce){swap();first=false}else{app.classList.add('out');setTimeout(swap,300)}
 }
-function setFilter(btn,init){$$('.filters button').forEach(b=>{const on=b===btn;b.classList.toggle('act',on);b.setAttribute('aria-pressed',on)});cat=btn.dataset.c;shown=PAGE;fillList(!init)}
+function setFilter(btn,init){$$('.filters button').forEach(b=>{const on=b===btn;b.classList.toggle('act',on);b.setAttribute('aria-pressed',on)});cat=btn.dataset.c;sub='';shown=PAGE;fillList(!init)}
+function setSub(btn){sub=btn.dataset.s;shown=PAGE;fillList(true)}
 function onScroll(){hd.classList.toggle('solid',scrollY>40)}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('popstate',route);
@@ -623,6 +635,7 @@ document.addEventListener('click',e=>{
   return}
  if(e.target.closest('#totop')){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
  const f=e.target.closest('.filters button');if(f){setFilter(f);return}
+ const sb=e.target.closest('#subf button');if(sb){setSub(sb);return}
  if(e.target.closest('#morebtn')){shown+=PAGE;fillList(true);return}
  const g=e.target.closest('[data-i]');if(g&&app.contains(g))openLb(+g.dataset.i);
 });

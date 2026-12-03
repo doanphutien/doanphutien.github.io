@@ -15,7 +15,7 @@ VOICE: a quiet studio back-office, same editorial tone as the portfolio.
 IDEA: a contact-sheet / proof table: list rows with thumbnails, calm forms, one primary action.
 PICTURE: the project thumbnails themselves; no decoration.
 COLOUR and TYPE: stone white / warm night, taupe accent; Playfair Display headings + Be Vietnam Pro.
-LAYOUT: sticky sidebar + sticky top bar (publish), slide-over editor, stacked on phones.
+LAYOUT: fluid to the screen — sidebar + full-width work area, project boards per category, wide two-column editor on large screens, stacked on phones.
 */
 :root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121110);--bg2:light-dark(#ebe7e1,#1c1b19);--card:light-dark(#fff,#181716);--ink:light-dark(#111,#ece8e1);--mute:light-dark(#6f6a63,#9c968c);--line:light-dark(#d9d4cc,#2e2c29);--acc:light-dark(#8c7f6c,#b9a88f);--bad:light-dark(#b3392e,#e5776c);--ok:light-dark(#3d7a4f,#7cc28f);--head:'Montserrat','Be Vietnam Pro',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,8 +56,9 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 #top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3vw,44px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 #top .st{font-size:14px;display:flex;align-items:center;gap:10px}.dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}.dot.dirty{background:#d19a2e}
 #top .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#main{padding:clamp(24px,4vw,56px) clamp(16px,3vw,44px) 90px;max-width:1040px}
-#main>.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+#main{padding:clamp(24px,3.4vw,56px) clamp(16px,3vw,48px) 90px;max-width:1760px}
+#main .narrow{max-width:1040px}
+#main .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
 #main h2{font-size:clamp(24px,2.8vw,34px)}#main h2 em{font-style:italic}
 .sec{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,34px);margin-bottom:26px}
 .sec>h3{font-size:19px;font-weight:400;margin-bottom:22px}
@@ -84,7 +85,7 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 .og{max-width:420px;border:1px solid var(--line);background:var(--card);margin-top:14px}.og .im{aspect-ratio:1200/630;background:var(--bg2);overflow:hidden}.og img{width:100%;height:100%;object-fit:cover;display:block}.og div.tx{padding:12px 14px;font-size:14px}.og small{color:var(--mute);display:block;font-size:12px}.og b{font-weight:500;display:block}
 /* drawer */
 #dr{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end;animation:fd .3s}
-#dr>div{width:min(100%,760px);background:var(--bg);height:100%;overflow:auto;display:flex;flex-direction:column;animation:sl .45s cubic-bezier(.7,0,.2,1)}
+#dr>div{width:min(100%,max(780px,58vw));background:var(--bg);height:100%;overflow:auto;display:flex;flex-direction:column;animation:sl .45s cubic-bezier(.7,0,.2,1)}
 #dr .dh{padding:24px clamp(18px,3vw,36px) 6px;display:flex;justify-content:space-between;align-items:center}
 #dr .db{padding:12px clamp(18px,3vw,36px) 30px;flex:1}
 #dr .df{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:14px clamp(18px,3vw,36px);background:var(--bg);border-top:1px solid var(--line)}
@@ -105,6 +106,56 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 .pv.wmpv{background:#6b6b6b}.pv.wmpv img{object-fit:contain;padding:12px}
 @media(max-width:860px){#shell{grid-template-columns:minmax(0,1fr);align-content:start}#side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px;border:0;border-bottom:1px solid var(--line);gap:4px;align-items:center}#side .lg,#side .sp{display:none}.nv{flex:none;border-left:0;border-bottom:2px solid transparent;white-space:nowrap}.nv.on{border-bottom-color:var(--ink)}.pr{grid-template-columns:80px minmax(0,1fr)}.pr .ra{grid-column:1/-1;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* bảng dự án theo mục */
+.grp{margin-bottom:clamp(30px,3vw,48px)}
+.grph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.grph h3{font-size:clamp(18px,1.6vw,22px);font-weight:400}.grph h3 small{font-size:13px;color:var(--mute);margin-left:10px;font-family:'Be Vietnam Pro',sans-serif}
+.grph .sub{color:var(--mute);font-size:13px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(220px,17vw,300px)),1fr));gap:clamp(12px,1.4vw,20px);min-height:90px;align-content:start}
+.pgrid.emp{border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mute);font-size:14px;padding:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,border-color .25s}
+.pc:hover{border-color:var(--mute)}
+.pc .th{aspect-ratio:3/2;border-radius:0;cursor:pointer;position:relative}
+.pc .th .star2{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.pcb{padding:12px 14px 4px;flex:1}.pcb h3{font-size:16px;font-weight:400;letter-spacing:-.01em;line-height:1.3}.pcb .m{font-size:13px;color:var(--mute);margin-top:4px}
+.pca{display:flex;align-items:center;gap:2px;padding:6px 8px 8px}
+.pca button{width:38px;height:38px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.pca button:hover{background:var(--bg2);color:var(--ink)}.pca button.on{color:var(--acc)}
+.pca .grow{flex:1}
+.pca .ed{width:auto;padding:0 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line)}
+[data-drag]{cursor:grab;touch-action:none}
+.dragging{box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:.95;cursor:grabbing}
+.ph-drop{border:2px dashed var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);min-height:60px}
+body.sorting{user-select:none;cursor:grabbing}
+/* danh mục */
+.catc{padding:16px 18px;border-radius:12px;margin-bottom:12px}
+.cath{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cath input{flex:1;min-width:180px;font-family:var(--head);font-size:18px;font-weight:400}
+.cath .cnt{color:var(--mute);font-size:13px;white-space:nowrap}
+.drag{width:40px;height:44px;border:0;background:none;color:var(--mute);display:grid;place-items:center;border-radius:8px}.drag:hover{background:var(--bg2);color:var(--ink)}
+.tgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.tg{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding-left:4px}
+.tg input{border:0;background:none;min-height:36px;padding:4px 6px 4px 10px;font-size:14px;width:auto;field-sizing:content;min-width:60px;max-width:260px}
+.tg button{width:34px;height:34px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:50%}.tg button:hover{color:var(--bad)}
+.tgadd{width:220px!important;min-height:38px!important;font-size:14px!important;border-radius:999px!important;border-style:dashed!important}
+.catwarn{color:var(--bad);font-size:13px;margin-top:8px}
+/* kéo thả ảnh */
+.drop{position:relative;border:1px dashed var(--line);border-radius:12px;padding:12px;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.drop.busy::after{content:'Đang xử lý ảnh…';position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:12px;font-size:14px}
+.drop .dh2{font-size:13px;color:var(--mute)}
+.gal{margin-bottom:10px}
+.gi .bar button[data-drag]{cursor:grab}
+.galf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+/* trình sửa rộng */
+.cola,.colb{min-width:0}
+@media(min-width:1300px){#dr .db{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 44px;align-items:start}#dr .colb{position:sticky;top:0}}
+.okline{color:var(--ok)}.badline{color:var(--bad)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:6px 0 18px}
+.stat div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}.stat b{display:block;font-family:var(--head);font-weight:300;font-size:26px}.stat span{font-size:13px;color:var(--mute)}
+details.inl{margin-top:14px}
+@media(max-width:860px){.pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}.pca button{width:36px}}
 </style>
 </head>
 <body>
@@ -145,21 +196,29 @@ details ol{padding-left:20px;margin:12px 0 0;color:var(--mute)}details li{margin
 <script>
 {
 /* ============ Dữ liệu mặc định ============ */
-const DEF_SETTINGS={"ten": "Đoàn Phú Tiến", "chucDanh": "Kiến trúc sư · Diễn họa 3D kiến trúc & nội thất", "heroDong1": "Kiến trúc", "heroDong2": "của", "heroNghieng": "ánh sáng.", "gioiThieuNgan": "Kiến trúc sư, diễn họa 3D kiến trúc và nội thất. Tôi tạo nên những hình ảnh chân thực, để ý tưởng được nhìn thấy trước khi được xây dựng.", "tuDoc": ["Không gian", "Ánh sáng", "Vật liệu"], "gioiThieu": "Kiến trúc sư và nhà thiết kế nội thất, tập trung vào diễn họa 3D chân thực cho nhà ở, biệt thự và không gian thương mại. Mỗi hình ảnh là sự cân bằng giữa ánh sáng, vật liệu và cảm xúc của không gian.", "email": "email-cua-ban@gmail.com", "dienThoai": "09xx xxx xxx", "zalo": "09xx xxx xxx", "facebook": "", "behance": "", "instagram": "", "diaChi": "Việt Nam", "cv": "", "anhDaiDien": "", "phanMem": ["SketchUp", "V-Ray", "Enscape", "D5 Render", "Lumion", "AutoCAD", "Photoshop"], "kinhNghiem": [{"thoiGian": "2023 – nay", "viTri": "Kiến trúc sư · Diễn họa 3D", "congTy": "Tên công ty", "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."}, {"thoiGian": "2020 – 2023", "viTri": "Thiết kế nội thất", "congTy": "Tên công ty", "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."}], "hocVan": [{"thoiGian": "2015 – 2020", "nganh": "Kiến trúc", "truong": "Tên trường"}], "quyTrinh": [{"ten": "Tiếp nhận ý tưởng", "moTa": "Trao đổi brief, bản vẽ, phong cách mong muốn và tiến độ."}, {"ten": "Dựng mô hình 3D", "moTa": "Dựng hình chính xác theo hồ sơ thiết kế, chốt bố cục và góc camera."}, {"ten": "Vật liệu & ánh sáng", "moTa": "Hoàn thiện vật liệu, cây xanh, đồ rời và kịch bản ánh sáng ngày, đêm."}, {"ten": "Render & hậu kỳ", "moTa": "Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."}], "anhChiaSe": ""};
+const DEF_SETTINGS={"ten": "Đoàn Phú Tiến", "chucDanh": "Kiến trúc sư · Diễn họa 3D kiến trúc & nội thất", "heroDong1": "Kiến trúc", "heroDong2": "của", "heroNghieng": "ánh sáng.", "gioiThieuNgan": "Kiến trúc sư, diễn họa 3D kiến trúc và nội thất. Tôi tạo nên những hình ảnh chân thực, để ý tưởng được nhìn thấy trước khi được xây dựng.", "tuDoc": ["Không gian", "Ánh sáng", "Vật liệu"], "gioiThieu": "Kiến trúc sư và nhà thiết kế nội thất, tập trung vào diễn họa 3D chân thực cho nhà ở, biệt thự và không gian thương mại. Mỗi hình ảnh là sự cân bằng giữa ánh sáng, vật liệu và cảm xúc của không gian.", "email": "email-cua-ban@gmail.com", "dienThoai": "09xx xxx xxx", "zalo": "09xx xxx xxx", "facebook": "", "behance": "", "instagram": "", "diaChi": "Việt Nam", "cv": "", "anhDaiDien": "", "phanMem": ["SketchUp", "V-Ray", "Enscape", "D5 Render", "Lumion", "AutoCAD", "Photoshop"], "kinhNghiem": [{"thoiGian": "2023 – nay", "viTri": "Kiến trúc sư · Diễn họa 3D", "congTy": "Tên công ty", "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."}, {"thoiGian": "2020 – 2023", "viTri": "Thiết kế nội thất", "congTy": "Tên công ty", "moTa": "Mô tả ngắn công việc, loại dự án và vai trò của bạn."}], "hocVan": [{"thoiGian": "2015 – 2020", "nganh": "Kiến trúc", "truong": "Tên trường"}], "quyTrinh": [{"ten": "Tiếp nhận ý tưởng", "moTa": "Trao đổi brief, bản vẽ, phong cách mong muốn và tiến độ."}, {"ten": "Dựng mô hình 3D", "moTa": "Dựng hình chính xác theo hồ sơ thiết kế, chốt bố cục và góc camera."}, {"ten": "Vật liệu & ánh sáng", "moTa": "Hoàn thiện vật liệu, cây xanh, đồ rời và kịch bản ánh sáng ngày, đêm."}, {"ten": "Render & hậu kỳ", "moTa": "Xuất ảnh độ phân giải cao, chỉnh màu, bàn giao ảnh và video."}], "anhChiaSe": "", "danhMuc": [{"ten": "Kiến trúc", "theLoai": ["Nhà phố", "Villa (biệt thự)", "Nhà mái Nhật"]}, {"ten": "Nội thất", "theLoai": ["Hiện đại", "Tân cổ điển"]}, {"ten": "Sân vườn", "theLoai": []}], "trietLy": "", "chuyenMon": [], "formEmail": "", "khoAnhGoc": "anh-goc"};
+const DEF_CATS=[{ten:'Kiến trúc',theLoai:['Nhà phố','Villa (biệt thự)','Nhà mái Nhật']},{ten:'Nội thất',theLoai:['Hiện đại','Tân cổ điển']},{ten:'Sân vườn',theLoai:[]}];
 const DEMO_PROJECTS=[
- {slug:'biet-thu-ven-ho',ten:'Biệt thự ven hồ',loai:'Kiến trúc',diaDiem:'Đà Lạt, Lâm Đồng',nam:'2026',dienTich:'420 m²',phanMem:'SketchUp, V-Ray',noiBat:true,moTa:'Mô tả mẫu cho dự án.',anhBia:'',anhClay:'',thuVien:[]},
- {slug:'penthouse-toi-gian',ten:'Penthouse tối giản',loai:'Nội thất',diaDiem:'TP. Hồ Chí Minh',nam:'2026',dienTich:'180 m²',phanMem:'SketchUp, Enscape',noiBat:true,moTa:'Mô tả mẫu cho dự án.',anhBia:'',anhClay:'',thuVien:[]}
+ {slug:'biet-thu-ven-ho',ten:'Biệt thự ven hồ',loai:'Kiến trúc',theLoai:'Villa (biệt thự)',diaDiem:'Đà Lạt, Lâm Đồng',nam:'2026',dienTich:'420 m²',phanMem:'SketchUp, V-Ray',noiBat:true,moTa:'Mô tả mẫu cho dự án.',anhBia:'',anhClay:'',thuVien:[]},
+ {slug:'nha-pho-5x20',ten:'Nhà phố 5×20',loai:'Kiến trúc',theLoai:'Nhà phố',diaDiem:'Biên Hòa',nam:'2025',noiBat:false,moTa:'Mô tả mẫu.',anhBia:'',thuVien:[]},
+ {slug:'penthouse-toi-gian',ten:'Penthouse tối giản',loai:'Nội thất',theLoai:'Hiện đại',diaDiem:'TP. Hồ Chí Minh',nam:'2026',dienTich:'180 m²',phanMem:'SketchUp, Enscape',noiBat:true,moTa:'Mô tả mẫu cho dự án.',anhBia:'',anhClay:'',thuVien:[]}
 ];
-const BLANK={kyNang:{ten:'',muc:80},kinhNghiem:{thoiGian:'',viTri:'',congTy:'',moTa:''},hocVan:{thoiGian:'',nganh:'',truong:''},quyTrinh:{ten:'',moTa:''}};
+const BLANK={kinhNghiem:{thoiGian:'',viTri:'',congTy:'',moTa:''},hocVan:{thoiGian:'',nganh:'',truong:''},quyTrinh:{ten:'',moTa:''}};
 const DEF_WM={bat:true,logo:'',mau:'trang',doMo:60,kichThuoc:14,leMep:3,viTri:'br',thuVien:true,anhBia:false,anhClay:false};
 const LOGO_SVG='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="48 48 904 904"><path fill="#000" fill-rule="evenodd" d="M48 48H952V952H48Z M121 121H463V486L121 828Z M536 121H827L536 412Z M173 879L463 589V879Z M878 174V879H536V515Z"/></svg>';
 const DEF_LOGO='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG);
 const WMPOS=['tl','tc','tr','ml','mc','mr','bl','bc','br'],WMN={t:'trên',m:'giữa',b:'dưới',l:'trái',c:'giữa',r:'phải'};
 const IMGO={main:{max:2400},ava:{max:1100},og:{cover:[1200,630],fmt:'jpg'}};
-const NAV=[['projects','Dự án'],['home','Trang chủ'],['profile','Hồ sơ & CV'],['contact','Liên hệ'],['wm','Logo bản quyền'],['share','Chia sẻ link']];
+const NAV=[['projects','Dự án'],['cats','Danh mục'],['home','Trang chủ'],['profile','Hồ sơ & CV'],['contact','Liên hệ'],['wm','Logo bản quyền'],['share','Chia sẻ link']];
+const IMG_KEYS=['thuVien','banVe','anhThucTe'];
+const I={drag:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
+ star:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+ starOn:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+ link:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+ del:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
 
 /* ============ Trạng thái ============ */
-const $=q=>document.querySelector(q);
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 let cfg={},data,origJson='',origRefs=new Set(),pending=new Map(),view='projects',editing=null,editIdx=-1;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -169,30 +228,47 @@ const slugify=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g
 const root=()=>({d:data,e:editing});
 const get=p=>{const a=p.split('.');let o=root()[a[0]];for(const k of a.slice(1)){if(o==null)return;o=o[k]}return o};
 const set=(p,v)=>{const a=p.split('.');let o=root()[a[0]];for(const k of a.slice(1,-1))o=o[k];o[a[a.length-1]]=v};
-const refs=d=>{const s=new Set(),add=v=>{if(v&&/^uploads\//.test(v))s.add(v)};add(d.settings.anhDaiDien);add(d.settings.anhChiaSe);add(d.settings.cv);add(d.settings.banQuyen&&d.settings.banQuyen.logo);d.projects.forEach(p=>{add(p.anhBia);add(p.anhClay);['thuVien','banVe','anhThucTe'].forEach(k=>(p[k]||[]).forEach(add))});const T=d.anhNho||{};[...s].forEach(p=>{const t=T[p];if(t&&t[0]&&t[0]!==p)add(t[0])});return s};
-const dirty=()=>{const u=refs(data);return JSON.stringify(data)!==origJson||[...pending].some(([k,f])=>!f.done&&u.has(k))};
+const isImg=p=>!!p&&/^uploads\/.+\.(webp|jpe?g|png)$/i.test(p);
+const projImgs=p=>[p.anhBia,p.anhClay,...IMG_KEYS.flatMap(k=>p[k]||[])].filter(Boolean);
+const refs=d=>{const s=new Set(),add=v=>{if(v&&/^uploads\//.test(v))s.add(v)};add(d.settings.anhDaiDien);add(d.settings.anhChiaSe);add(d.settings.cv);add(d.settings.banQuyen&&d.settings.banQuyen.logo);d.projects.forEach(p=>projImgs(p).forEach(add));const T=d.anhNho||{};[...s].forEach(p=>{const t=T[p];if(t&&t[0]&&t[0]!==p)add(t[0])});return s};
+const dirty=()=>{const u=refs(data);return JSON.stringify(data)!==origJson||[...pending].some(([k,f])=>!f.done&&u.has(k))||wmStatus().todo>0};
 const siteUrl=()=>{const o=cfg.owner||'doanphutien',r=cfg.repo||'doanphutien.github.io';return `https://${o}.github.io/`+(r.toLowerCase()===o.toLowerCase()+'.github.io'?'':r+'/')};
 const imgUrl=v=>!v?'':(pending.get(v)?.url||(cfg.demo?'':'../'+v));
+const cats=()=>data.settings.danhMuc;
+const catOf=name=>cats().find(c=>c.ten===name);
 function norm(j){
  const d={settings:Object.assign(clone(DEF_SETTINGS),(j&&j.settings)||{}),projects:[]};
- d.settings.banQuyen=Object.assign({},DEF_WM,d.settings.banQuyen||{});
- if(!Array.isArray(d.settings.daGanLogo))d.settings.daGanLogo=[];
- for(const k of ['kinhNghiem','hocVan','quyTrinh','phanMem','tuDoc','chuyenMon'])if(!Array.isArray(d.settings[k]))d.settings[k]=clone(DEF_SETTINGS[k]||[]);
- for(const k of ['trietLy','formEmail'])if(typeof d.settings[k]!=='string')d.settings[k]='';
+ const s=d.settings;
+ s.banQuyen=Object.assign({},DEF_WM,s.banQuyen||{});
+ for(const k of ['kinhNghiem','hocVan','quyTrinh','phanMem','tuDoc','chuyenMon'])if(!Array.isArray(s[k]))s[k]=clone(DEF_SETTINGS[k]||[]);
+ for(const k of ['trietLy','formEmail'])if(typeof s[k]!=='string')s[k]='';
+ if(typeof s.khoAnhGoc!=='string'||!s.khoAnhGoc)s.khoAnhGoc='anh-goc';
+ /* logo đã in: {đường dẫn ảnh: chữ ký cài đặt logo} */
+ if(!s.logoAnh||typeof s.logoAnh!=='object'){const sg=wmSig(s.banQuyen);s.logoAnh=Object.fromEntries((s.daGanLogo||[]).map(p=>[p,sg]))}
+ delete s.daGanLogo;delete s.kyNang;
+ if(!Array.isArray(s.anhKhongGoc))s.anhKhongGoc=[];
  d.anhNho=(j&&j.anhNho&&typeof j.anhNho==='object')?j.anhNho:{};
- d.projects=((j&&j.projects)||[]).map(p=>Object.assign({slug:'',ten:'',loai:'',diaDiem:'',nam:'',dienTich:'',phanMem:'',noiBat:false,moTa:'',anhBia:'',anhClay:'',thuVien:[],banVe:[],vatLieu:'',anhThucTe:[]},p,{thuVien:Array.isArray(p.thuVien)?p.thuVien:[],banVe:Array.isArray(p.banVe)?p.banVe:[],anhThucTe:Array.isArray(p.anhThucTe)?p.anhThucTe:[]}));
+ d.projects=((j&&j.projects)||[]).map(p=>Object.assign({slug:'',ten:'',loai:'',theLoai:'',diaDiem:'',nam:'',dienTich:'',phanMem:'',noiBat:false,moTa:'',anhBia:'',anhClay:'',thuVien:[],banVe:[],vatLieu:'',anhThucTe:[]},p,Object.fromEntries(IMG_KEYS.map(k=>[k,Array.isArray(p[k])?p[k]:[]]))));
+ /* danh mục: giữ thứ tự người dùng, bổ sung mục/thể loại đang được dự án dùng */
+ if(!Array.isArray(s.danhMuc)||!s.danhMuc.length)s.danhMuc=clone(DEF_CATS);
+ s.danhMuc=s.danhMuc.filter(c=>c&&c.ten).map(c=>({ten:String(c.ten),theLoai:Array.isArray(c.theLoai)?c.theLoai.filter(Boolean).map(String):[]}));
+ for(const p of d.projects){if(!p.loai)continue;let c=s.danhMuc.find(x=>x.ten===p.loai);if(!c){c={ten:p.loai,theLoai:[]};s.danhMuc.push(c)}if(p.theLoai&&!c.theLoai.includes(p.theLoai))c.theLoai.push(p.theLoai)}
  return d;
 }
 function toast(m,bad){const t=document.createElement('div');t.textContent=m;if(bad)t.className='bad';$('#toast').append(t);setTimeout(()=>t.remove(),bad?7000:4200)}
 
 /* ============ GitHub API ============ */
 const rp=()=>`/repos/${cfg.owner}/${cfg.repo}`;
-async function gh(path,opt={}){
- let r;try{r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+cfg.token,...(opt.body?{'Content-Type':'application/json'}:{})}})}catch(e){const x=new Error('net');x.net=true;throw x}
+const gp=()=>`/repos/${cfg.owner}/${cfg.goc.repo}`;
+async function ghFetch(path,opt={},accept='application/vnd.github+json'){
+ let r;try{r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Accept:accept,'X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+cfg.token,...(opt.body?{'Content-Type':'application/json'}:{})}})}catch(e){const x=new Error('net');x.net=true;throw x}
  if(!r.ok){const x=new Error('HTTP '+r.status);x.status=r.status;try{x.body=await r.json()}catch(_){}throw x}
- return r.status===204?null:r.json();
+ return r;
 }
+async function gh(path,opt={}){const r=await ghFetch(path,opt);return r.status===204?null:r.json()}
+const ghRaw=async path=>(await ghFetch(path,{},'application/vnd.github.raw')).blob();
 const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64enc=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const blobB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
 const errMsg=e=>e.net?'Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.':e.status===401?'Token sai hoặc đã hết hạn. Hãy tạo token mới.':e.status===403?'Token không đủ quyền. Cần quyền "Contents: Read and write" cho đúng kho.':e.status===404?'Không tìm thấy kho. Kiểm tra lại tên tài khoản, tên kho, và token phải được cấp cho kho này.':e.status===422||e.status===409?'GitHub từ chối thay đổi (có thể web vừa được sửa ở nơi khác). Tải lại trang rồi thử lại.':'Lỗi: '+(e.body?.message||e.message);
 
@@ -217,35 +293,98 @@ async function addImgs(files,o){
 
 /* ============ Dựng giao diện ============ */
 const inp=(l,p,o={})=>{let v=get(p);if(o.csv)v=(v||[]).join(', ');const a=`data-p="${p}"${o.csv?' data-csv="1"':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}`;
- return `<div class="f"><label>${l}</label>${o.area?`<textarea ${a} rows="${o.rows||4}">${esc(v)}</textarea>`:`<input ${a} value="${esc(v)}"${o.list?` list="${o.list}"`:''}${o.type?` type="${o.type}"`:''}>`}${o.hint?`<p class="hint">${o.hint}</p>`:''}</div>`};
-const imgF=(l,p,opt,hint)=>{const v=get(p);return `<div class="f"><label>${l}</label><div class="imgf"><div class="pv">${v?`<img src="${esc(imgUrl(v))}" alt="">`:'Chưa có ảnh'}</div><div class="acts"><button class="btn sm" data-a="pick" data-p="${p}" data-o="${opt}">${v?'Đổi ảnh':'Chọn ảnh'}</button>${v?`<button class="btn sm ghost" data-a="clr" data-p="${p}">Xóa</button>`:''}</div></div>${hint?`<p class="hint">${hint}</p>`:''}</div>`};
+ return `<div class="f"><label>${l}</label>${o.area?`<textarea ${a} rows="${o.rows||4}">${esc(v)}</textarea>`:`<input ${a} value="${esc(v)}"${o.type?` type="${o.type}"`:''}>`}${o.hint?`<p class="hint">${o.hint}</p>`:''}</div>`};
+const imgF=(l,p,opt,hint)=>{const v=get(p);return `<div class="f"><label>${l}</label><div class="drop" data-drop="${p}" data-o="${opt}"><div class="imgf"><div class="pv">${v?`<img src="${esc(imgUrl(v))}" alt="">`:'Chưa có ảnh'}</div><div><div class="acts"><button class="btn sm" data-a="pick" data-p="${p}" data-o="${opt}">${v?'Đổi ảnh':'Chọn ảnh'}</button>${v?`<button class="btn sm ghost" data-a="clr" data-p="${p}">Xóa</button>`:''}</div><p class="dh2" style="margin-top:10px">hoặc kéo thả ảnh vào khung này</p></div></div></div>${hint?`<p class="hint">${hint}</p>`:''}</div>`};
 const rng=(l,p,min,max)=>{const v=+get(p)||0;return `<div class="f"><label>${l}</label><div class="rg"><input type="range" min="${min}" max="${max}" value="${v}" data-p="${p}"><output>${v}%</output></div></div>`};
-const sel=(l,p,o)=>`<div class="f"><label>${l}</label><select data-p="${p}">${o.map(([v,t])=>`<option value="${v}"${get(p)===v?' selected':''}>${t}</option>`).join('')}</select></div>`;
+const sel=(l,p,o,extra='')=>`<div class="f"><label>${l}</label><select data-p="${p}"${extra}>${o.map(([v,t])=>`<option value="${esc(v)}"${(get(p)||'')===v?' selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
 const chk=(l,p)=>`<label class="chk"><input type="checkbox" data-p="${p}"${get(p)?' checked':''}> ${l}</label>`;
 const listEd=(p,cols,title)=>{const arr=get(p)||[];const key=p.split('.').pop();
- return arr.map((it,i)=>`<div class="li"><div class="lt"><span>${title} ${i+1}</span><div><button data-a="mv" data-p="${p}" data-i="${i}" data-d="-1" aria-label="Lên">↑</button><button data-a="mv" data-p="${p}" data-i="${i}" data-d="1" aria-label="Xuống">↓</button><button data-a="rm" data-p="${p}" data-i="${i}" aria-label="Xóa">✕</button></div></div>${cols.map(c=>c.r?`<div class="f"><label>${c.l}</label><div class="rg"><input type="range" min="0" max="100" value="${+it[c.k]||0}" data-p="${p}.${i}.${c.k}"><output>${+it[c.k]||0}%</output></div></div>`:inp(c.l,`${p}.${i}.${c.k}`,{area:c.a,rows:2})).join('')}</div>`).join('')+`<button class="btn sm" data-a="add" data-p="${p}" data-b="${key}">+ Thêm</button>`};
+ return arr.map((it,i)=>`<div class="li"><div class="lt"><span>${title} ${i+1}</span><div><button data-a="mv" data-p="${p}" data-i="${i}" data-d="-1" aria-label="Lên">↑</button><button data-a="mv" data-p="${p}" data-i="${i}" data-d="1" aria-label="Xuống">↓</button><button data-a="rm" data-p="${p}" data-i="${i}" aria-label="Xóa">✕</button></div></div>${cols.map(c=>inp(c.l,`${p}.${i}.${c.k}`,{area:c.a,rows:2})).join('')}</div>`).join('')+`<button class="btn sm" data-a="add" data-p="${p}" data-b="${key}">+ Thêm</button>`};
 
-function renderNav(){
- $('#nav').innerHTML=NAV.map(([k,l])=>`<button class="nv${view===k?' on':''}" data-a="nav" data-v="${k}">${l}${k==='projects'?`<small>${data.projects.length}</small>`:''}</button>`).join('');
-}
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,l])=>`<button class="nv${view===k?' on':''}" data-a="nav" data-v="${k}">${l}${k==='projects'?`<small>${data.projects.length}</small>`:k==='cats'?`<small>${cats().length}</small>`:''}</button>`).join('')}
 function sync(){const d=dirty();$('#dot').classList.toggle('dirty',d);$('#stt').textContent=d?'Có thay đổi chưa đăng lên web':'Đã đồng bộ với web';$('#pub').disabled=!d;$('#viewsite').href=siteUrl();}
+
+/* ----- Dự án: bảng theo mục, kéo thả ----- */
+function groups(){
+ const g=cats().map(c=>({key:c.ten,title:c.ten,sub:c.theLoai,items:[]}));
+ const other={key:'',title:'Chưa phân loại',sub:[],items:[]};
+ data.projects.forEach((p,i)=>{const t=g.find(x=>x.key===p.loai);(t||other).items.push(i)});
+ if(other.items.length)g.push(other);
+ return g;
+}
+function pcard(i){const p=data.projects[i];
+ return `<div class="pc" data-si="${i}"><div class="th" data-a="pedit" data-i="${i}" title="Sửa dự án">${p.anhBia?`<img src="${esc(imgUrl(p.anhBia))}" alt="" loading="lazy">`:esc((p.ten||'?')[0])}${p.noiBat?'<span class="star2">Trang chủ</span>':''}</div>
+ <div class="pcb"><h3>${esc(p.ten||'Chưa đặt tên')}</h3><p class="m">${esc([p.theLoai,p.nam,p.diaDiem].filter(Boolean).join(' · '))||'&nbsp;'}</p></div>
+ <div class="pca"><button data-drag aria-label="Kéo để sắp xếp" title="Kéo để sắp xếp hoặc chuyển mục">${I.drag}</button><button data-a="pstar" data-i="${i}" class="${p.noiBat?'on':''}" aria-pressed="${!!p.noiBat}" title="${p.noiBat?'Bỏ khỏi trang chủ':'Hiện ở trang chủ'}" aria-label="Hiện ở trang chủ">${p.noiBat?I.starOn:I.star}</button><button data-a="pcopy" data-i="${i}" title="Chép link dự án" aria-label="Chép link dự án">${I.link}</button><button data-a="pdel" data-i="${i}" title="Xóa dự án" aria-label="Xóa dự án">${I.del}</button><span class="grow"></span><button class="ed" data-a="pedit" data-i="${i}">Sửa</button></div></div>`}
+function viewProjects(){
+ if(!data.projects.length)return `<div class="hd"><h2>Các <em>dự án</em></h2><button class="btn pri" data-a="pnew">+ Thêm dự án</button></div><div class="empty">Chưa có dự án nào.<br>Bấm "Thêm dự án" để đăng dự án đầu tiên.</div>`;
+ return `<div class="hd"><h2>Các <em>dự án</em></h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-a="nav" data-v="cats">Sửa danh mục</button><button class="btn pri" data-a="pnew">+ Thêm dự án</button></div></div>
+ <p class="hint" style="margin:-14px 0 26px">Giữ biểu tượng ⠿ rồi kéo để đổi thứ tự hoặc chuyển dự án sang mục khác. Thứ tự ở đây là thứ tự hiển thị trên web.</p>
+ ${groups().map(g=>`<section class="grp"><div class="grph"><h3>${esc(g.title)}<small>${g.items.length} dự án</small></h3>${g.sub.length?`<span class="sub">${g.sub.map(esc).join(' · ')}</span>`:''}</div><div class="pgrid${g.items.length?'':' emp'}" data-sl="p" data-sg="p" data-cat="${esc(g.key)}">${g.items.length?g.items.map(pcard).join(''):'Kéo dự án vào đây'}</div></section>`).join('')}`;
+}
+/* ----- Danh mục ----- */
+function viewCats(){
+ const cnt=n=>data.projects.filter(p=>p.loai===n).length;
+ return `<div class="narrow"><div class="hd"><h2>Danh mục <em>dự án</em></h2><button class="btn pri" data-a="catadd">+ Thêm mục</button></div>
+ <p class="mute" style="margin:-10px 0 24px">Mỗi mục (Kiến trúc, Nội thất, Sân vườn…) có thể chia thành nhiều thể loại (Nhà phố, Villa, Hiện đại, Tân cổ điển…). Trên web, khách lọc dự án theo mục rồi theo thể loại. Kéo ⠿ để đổi thứ tự hiển thị.</p>
+ <div data-sl="cats" data-sg="cats">${cats().map((c,i)=>`<div class="sec catc" data-si="${i}"><div class="cath"><button class="drag" data-drag aria-label="Kéo để sắp xếp mục">${I.drag}</button><input data-cat="${i}" value="${esc(c.ten)}" aria-label="Tên mục" maxlength="60"><span class="cnt">${cnt(c.ten)} dự án</span><button class="btn sm ghost" data-a="catdel" data-i="${i}">Xóa mục</button></div>
+ <div class="tgs">${c.theLoai.map((t,j)=>`<span class="tg"><input data-sub="${i}.${j}" value="${esc(t)}" aria-label="Tên thể loại" maxlength="60"><button data-a="subdel" data-i="${i}" data-j="${j}" aria-label="Xóa thể loại ${esc(t)}">✕</button></span>`).join('')}<input class="tgadd" data-subadd="${i}" placeholder="+ Thêm thể loại, nhấn Enter" maxlength="60"></div>
+ ${cats().some((x,k)=>k!==i&&x.ten.trim().toLowerCase()===c.ten.trim().toLowerCase())?'<p class="catwarn">Tên mục bị trùng với một mục khác.</p>':''}${!c.ten.trim()?'<p class="catwarn">Tên mục không được để trống.</p>':''}</div>`).join('')}</div></div>`;
+}
 function render(){
  const y=scrollY,s=data.settings,m=$('#main');let h='';
- if(view==='projects'){
-  h=`<div class="hd"><h2>Các <em>dự án</em></h2><button class="btn pri" data-a="pnew">+ Thêm dự án</button></div>`+
-  (data.projects.length?data.projects.map((p,i)=>`<div class="pr"><div class="th">${p.anhBia?`<img src="${esc(imgUrl(p.anhBia))}" alt="">`:esc((p.ten||'?')[0])}</div><div><h3>${esc(p.ten||'Chưa đặt tên')}${p.noiBat?'<span class="star">★ Trang chủ</span>':''}</h3><p class="m">${esc([p.loai,p.nam,p.diaDiem].filter(Boolean).join(' · '))}</p></div><div class="ra"><button class="btn sm ghost" data-a="pmv" data-i="${i}" data-d="-1" aria-label="Lên">↑</button><button class="btn sm ghost" data-a="pmv" data-i="${i}" data-d="1" aria-label="Xuống">↓</button><button class="btn sm ghost" data-a="pcopy" data-i="${i}">Chép link</button><button class="btn sm" data-a="pedit" data-i="${i}">Sửa</button><button class="btn sm bad" data-a="pdel" data-i="${i}">Xóa</button></div></div>`).join('')+`<p class="hint">Thứ tự ở đây là thứ tự hiển thị trên web. Dự án đánh dấu ★ sẽ xuất hiện ở trang chủ.</p>`:`<div class="empty">Chưa có dự án nào.<br>Bấm "Thêm dự án" để đăng dự án đầu tiên.</div>`);
- }
- if(view==='home')h=`<div class="hd"><h2>Trang <em>chủ</em></h2></div><div class="sec"><h3>Tiêu đề lớn</h3><div class="pvh">${esc(s.heroDong1)}<br>${esc(s.heroDong2)} <em>${esc(s.heroNghieng)}</em></div><div class="row2">${inp('Dòng 1','d.settings.heroDong1')}${inp('Dòng 2','d.settings.heroDong2')}</div>${inp('Chữ in nghiêng (cuối dòng 2)','d.settings.heroNghieng')}${inp('Giới thiệu ngắn','d.settings.gioiThieuNgan',{area:1,rows:3})}${inp('Ba từ chạy dọc mép phải','d.settings.tuDoc',{csv:1,hint:'Cách nhau bằng dấu phẩy. Ví dụ: Không gian, Ánh sáng, Vật liệu'})}</div><div class="sec"><h3>Quy trình làm việc</h3>${listEd('d.settings.quyTrinh',[{k:'ten',l:'Tên bước'},{k:'moTa',l:'Mô tả',a:1}],'Bước')}</div>`;
- if(view==='profile')h=`<div class="hd"><h2>Hồ sơ &amp; <em>CV</em></h2></div><div class="sec"><h3>Thông tin chung</h3><div class="row2">${inp('Họ và tên','d.settings.ten')}${inp('Chức danh','d.settings.chucDanh')}</div>${inp('Giới thiệu bản thân','d.settings.gioiThieu',{area:1,rows:5,hint:'Ngắn gọn, 2–4 câu. Hiện ở trang Hồ sơ và trên Google.'})}${inp('Triết lý thiết kế','d.settings.trietLy',{area:1,rows:4,hint:'Định hướng thiết kế của bạn, 1–3 câu. Hiện ở trang chủ và trang Hồ sơ.'})}${inp('Lĩnh vực chuyên môn','d.settings.chuyenMon',{csv:1,hint:'Cách nhau bằng dấu phẩy. Ví dụ: Diễn họa 3D kiến trúc, Thiết kế nội thất nhà ở, Không gian thương mại'})}${imgF('Ảnh đại diện','d.settings.anhDaiDien','ava','Ảnh chân dung tỉ lệ dọc đẹp nhất. Nếu bỏ trống, web hiển thị chữ cái đầu tên.')}<div class="f"><label>File CV (PDF)</label><div class="imgf"><span>${s.cv?'Đã có file CV':'Chưa có file CV'}</span><button class="btn sm" data-a="pickcv">${s.cv?'Đổi file':'Chọn file PDF'}</button>${s.cv?'<button class="btn sm ghost" data-a="clr" data-p="d.settings.cv">Xóa</button>':''}</div><p class="hint">Nút "Tải CV" trên web chỉ hiện khi đã có file.</p></div></div><div class="sec"><h3>Phần mềm sử dụng</h3>${inp('Danh sách hiển thị ở trang chủ','d.settings.phanMem',{csv:1,hint:'Cách nhau bằng dấu phẩy'})}</div><div class="sec"><h3>Kinh nghiệm</h3>${listEd('d.settings.kinhNghiem',[{k:'thoiGian',l:'Thời gian (vd. 2023 – nay)'},{k:'viTri',l:'Vị trí'},{k:'congTy',l:'Công ty'},{k:'moTa',l:'Mô tả',a:1}],'Công việc')}</div><div class="sec"><h3>Học vấn</h3>${listEd('d.settings.hocVan',[{k:'thoiGian',l:'Thời gian'},{k:'nganh',l:'Ngành học'},{k:'truong',l:'Trường'}],'Mục')}</div>`;
- if(view==='contact')h=`<div class="hd"><h2>Liên <em>hệ</em></h2></div><div class="sec"><h3>Thông tin liên hệ</h3><div class="row2">${inp('Email','d.settings.email',{type:'email'})}${inp('Điện thoại','d.settings.dienThoai')}${inp('Zalo','d.settings.zalo')}${inp('Khu vực / địa chỉ','d.settings.diaChi')}</div>${inp('Facebook (dán link)','d.settings.facebook',{ph:'https://facebook.com/...'})}${inp('Behance (dán link)','d.settings.behance',{ph:'https://behance.net/...'})}${inp('Instagram (dán link)','d.settings.instagram',{ph:'https://instagram.com/...'})}<p class="hint">Ô nào để trống thì web tự ẩn mục đó.</p></div><div class="sec"><h3>Form liên hệ</h3>${inp('Email nhận lời nhắn từ form','d.settings.formEmail',{type:'email',ph:s.email||'email@gmail.com',hint:'Bỏ trống thì dùng email liên hệ ở trên. Form được gửi qua dịch vụ miễn phí FormSubmit.'})}<p class="hint" style="margin-top:-8px"><b>Lần đầu dùng:</b> sau khi đăng web, hãy tự gửi thử một lời nhắn ở trang Liên hệ. FormSubmit sẽ gửi email xác nhận tới hộp thư trên, bấm <b>Activate Form</b> trong email đó. Từ đó mọi lời nhắn sẽ về hộp thư của bạn.</p></div>`;
- if(view==='wm'){const w=s.banQuyen,B='d.settings.banQuyen.';h=`<div class="hd"><h2>Logo <em>bản quyền</em></h2></div><div class="sec"><h3>Tự động gắn logo lên ảnh</h3>${chk('Bật: tự động in logo lên ảnh khi đăng lên web',B+'bat')}<p class="hint" style="margin:-10px 0 24px">Logo được in thẳng vào file ảnh lúc bạn bấm "Đăng lên web", nên người tải ảnh về cũng thấy logo. Chỉ áp dụng cho ảnh mới tải lên. Ảnh đã đăng trước đó giữ nguyên; muốn đổi logo trên ảnh cũ, hãy tải lại ảnh gốc.</p><div class="f"><label>Logo</label><div class="imgf"><div class="pv wmpv"><img src="${esc(w.logo?imgUrl(w.logo):DEF_LOGO)}" alt=""></div><div class="acts"><button class="btn sm" data-a="wmlogo">Tải logo riêng</button>${w.logo?'<button class="btn sm ghost" data-a="wmdef">Dùng logo mặc định</button>':''}</div></div><p class="hint">${w.logo?'Đang dùng logo bạn tải lên.':'Đang dùng logo mặc định (biểu tượng ở góc trái web).'} Nên dùng file PNG nền trong suốt.</p></div>${sel('Màu logo',B+'mau',[['goc','Giữ màu gốc'],['trang','Trắng'],['den','Đen']])}${rng('Độ mờ (opacity)',B+'doMo',5,100)}${rng('Kích thước (so với chiều rộng ảnh)',B+'kichThuoc',4,40)}${rng('Khoảng cách tới mép ảnh',B+'leMep',0,12)}<div class="f"><label>Vị trí logo trên ảnh</label><div class="pos">${WMPOS.map(v=>`<button class="${w.viTri===v?'on':''}" data-a="wmpos" data-v="${v}" aria-label="${WMN[v[0]]==='giữa'&&WMN[v[1]]==='giữa'?'Chính giữa':'Góc '+WMN[v[0]]+' '+WMN[v[1]]}"><i></i></button>`).join('')}</div></div><div class="f"><label>Áp dụng cho</label>${chk('Ảnh phối cảnh, bản vẽ, ảnh thực tế',B+'thuVien')}${chk('Ảnh bìa dự án',B+'anhBia')}${chk('Ảnh mô hình trắng',B+'anhClay')}</div></div><div class="sec"><h3>Ảnh đã đăng</h3>${(()=>{const n=wmEligible().length;return n?`<p class="mute" style="margin-bottom:16px">Có <b>${n}</b> ảnh đã đăng chưa có logo (theo phạm vi "Áp dụng cho" ở trên). Bạn có thể gắn logo lên các ảnh này mà không cần tải lại.</p><button class="btn" data-a="wmold">Gắn logo lên ảnh đã đăng</button>`:'<p class="mute">Tất cả ảnh đã đăng trong phạm vi áp dụng đều đã có logo.</p>'})()}</div><div class="sec"><h3>Xem trước</h3><div class="wbg">${[['photo','Ảnh mẫu'],['light','Nền sáng'],['dark','Nền tối']].map(([v,t])=>`<button class="btn sm ghost${wmBg===v?' on':''}" data-a="wmbg" data-v="${v}">${t}</button>`).join('')}</div><canvas id="wmc" width="960" height="600"></canvas><p class="hint">Hình xem trước mô phỏng đúng vị trí, độ mờ và kích thước sẽ in lên ảnh.</p></div>`}
- if(view==='share'){const og=s.anhChiaSe||(data.projects.find(p=>p.anhBia)||{}).anhBia;h=`<div class="hd"><h2>Chia sẻ <em>link</em></h2></div><div class="sec"><h3>Ảnh hiện khi gửi link</h3><p class="mute" style="margin-bottom:18px">Khi bạn gửi link web qua Zalo, Messenger, email… khung tin nhắn sẽ hiện ảnh, tiêu đề và mô tả như bên dưới.</p>${imgF('Ảnh chia sẻ (tự cắt 1200 × 630)','d.settings.anhChiaSe','og','Nên chọn ảnh render đẹp nhất. Nếu bỏ trống, web dùng ảnh bìa của dự án đầu tiên.')}<div class="og"><div class="im">${og?`<img src="${esc(imgUrl(og))}" alt="">`:''}</div><div class="tx"><small>${esc(siteUrl().replace(/^https:\/\//,''))}</small><b>${esc(s.ten)} — ${esc(s.chucDanh)}</b>${esc(s.gioiThieuNgan||s.gioiThieu).slice(0,110)}</div></div><p class="hint" style="margin-top:18px">Zalo và Facebook lưu bản xem trước một thời gian. Nếu vừa đổi ảnh mà chưa thấy cập nhật, thêm <b>?v=2</b> vào cuối link khi gửi.</p></div>`}
+ if(view==='projects')h=viewProjects();
+ if(view==='cats')h=viewCats();
+ if(view==='home')h=`<div class="narrow"><div class="hd"><h2>Trang <em>chủ</em></h2></div><div class="sec"><h3>Tiêu đề lớn</h3><div class="pvh">${esc(s.heroDong1)}<br>${esc(s.heroDong2)} <em>${esc(s.heroNghieng)}</em></div><div class="row2">${inp('Dòng 1','d.settings.heroDong1')}${inp('Dòng 2','d.settings.heroDong2')}</div>${inp('Chữ in nghiêng (cuối dòng 2)','d.settings.heroNghieng')}${inp('Giới thiệu ngắn','d.settings.gioiThieuNgan',{area:1,rows:3})}${inp('Ba từ chạy dọc mép phải','d.settings.tuDoc',{csv:1,hint:'Cách nhau bằng dấu phẩy. Ví dụ: Không gian, Ánh sáng, Vật liệu'})}</div><div class="sec"><h3>Quy trình làm việc</h3>${listEd('d.settings.quyTrinh',[{k:'ten',l:'Tên bước'},{k:'moTa',l:'Mô tả',a:1}],'Bước')}</div></div>`;
+ if(view==='profile')h=`<div class="narrow"><div class="hd"><h2>Hồ sơ &amp; <em>CV</em></h2></div><div class="sec"><h3>Thông tin chung</h3><div class="row2">${inp('Họ và tên','d.settings.ten')}${inp('Chức danh','d.settings.chucDanh')}</div>${inp('Giới thiệu bản thân','d.settings.gioiThieu',{area:1,rows:5,hint:'Ngắn gọn, 2–4 câu. Hiện ở trang Hồ sơ và trên Google.'})}${inp('Triết lý thiết kế','d.settings.trietLy',{area:1,rows:4,hint:'Định hướng thiết kế của bạn, 1–3 câu. Hiện ở trang chủ và trang Hồ sơ.'})}${inp('Lĩnh vực chuyên môn','d.settings.chuyenMon',{csv:1,hint:'Cách nhau bằng dấu phẩy. Ví dụ: Diễn họa 3D kiến trúc, Thiết kế nội thất nhà ở, Không gian thương mại'})}${imgF('Ảnh đại diện','d.settings.anhDaiDien','ava','Ảnh chân dung tỉ lệ dọc đẹp nhất. Nếu bỏ trống, web hiển thị chữ cái đầu tên.')}<div class="f"><label>File CV (PDF)</label><div class="imgf"><span>${s.cv?'Đã có file CV':'Chưa có file CV'}</span><button class="btn sm" data-a="pickcv">${s.cv?'Đổi file':'Chọn file PDF'}</button>${s.cv?'<button class="btn sm ghost" data-a="clr" data-p="d.settings.cv">Xóa</button>':''}</div><p class="hint">Nút "Tải CV" trên web chỉ hiện khi đã có file.</p></div></div><div class="sec"><h3>Phần mềm sử dụng</h3>${inp('Danh sách phần mềm','d.settings.phanMem',{csv:1,hint:'Cách nhau bằng dấu phẩy'})}</div><div class="sec"><h3>Kinh nghiệm</h3>${listEd('d.settings.kinhNghiem',[{k:'thoiGian',l:'Thời gian (vd. 2023 – nay)'},{k:'viTri',l:'Vị trí'},{k:'congTy',l:'Công ty'},{k:'moTa',l:'Mô tả',a:1}],'Công việc')}</div><div class="sec"><h3>Học vấn</h3>${listEd('d.settings.hocVan',[{k:'thoiGian',l:'Thời gian'},{k:'nganh',l:'Ngành học'},{k:'truong',l:'Trường'}],'Mục')}</div></div>`;
+ if(view==='contact')h=`<div class="narrow"><div class="hd"><h2>Liên <em>hệ</em></h2></div><div class="sec"><h3>Thông tin liên hệ</h3><div class="row2">${inp('Email','d.settings.email',{type:'email'})}${inp('Điện thoại','d.settings.dienThoai')}${inp('Zalo','d.settings.zalo')}${inp('Khu vực / địa chỉ','d.settings.diaChi')}</div>${inp('Facebook (dán link)','d.settings.facebook',{ph:'https://facebook.com/...'})}${inp('Behance (dán link)','d.settings.behance',{ph:'https://behance.net/...'})}${inp('Instagram (dán link)','d.settings.instagram',{ph:'https://instagram.com/...'})}<p class="hint">Ô nào để trống thì web tự ẩn mục đó.</p></div><div class="sec"><h3>Form liên hệ</h3>${inp('Email nhận lời nhắn từ form','d.settings.formEmail',{type:'email',ph:s.email||'email@gmail.com',hint:'Bỏ trống thì dùng email liên hệ ở trên. Form được gửi qua dịch vụ miễn phí FormSubmit.'})}<p class="hint" style="margin-top:-8px"><b>Lần đầu dùng:</b> sau khi đăng web, hãy tự gửi thử một lời nhắn ở trang Liên hệ. FormSubmit sẽ gửi email xác nhận tới hộp thư trên, bấm <b>Activate Form</b> trong email đó.</p></div></div>`;
+ if(view==='wm')h=viewWM();
+ if(view==='share'){const og=s.anhChiaSe||(data.projects.find(p=>p.anhBia)||{}).anhBia;h=`<div class="narrow"><div class="hd"><h2>Chia sẻ <em>link</em></h2></div><div class="sec"><h3>Ảnh hiện khi gửi link</h3><p class="mute" style="margin-bottom:18px">Khi bạn gửi link web qua Zalo, Messenger, email… khung tin nhắn sẽ hiện ảnh, tiêu đề và mô tả như bên dưới.</p>${imgF('Ảnh chia sẻ (tự cắt 1200 × 630)','d.settings.anhChiaSe','og','Nên chọn ảnh render đẹp nhất. Nếu bỏ trống, web dùng ảnh bìa của dự án đầu tiên.')}<div class="og"><div class="im">${og?`<img src="${esc(imgUrl(og))}" alt="">`:''}</div><div class="tx"><small>${esc(siteUrl().replace(/^https:\/\//,''))}</small><b>${esc(s.ten)} — ${esc(s.chucDanh)}</b>${esc(s.gioiThieuNgan||s.gioiThieu).slice(0,110)}</div></div><p class="hint" style="margin-top:18px">Zalo và Facebook lưu bản xem trước một thời gian. Nếu vừa đổi ảnh mà chưa thấy cập nhật, thêm <b>?v=2</b> vào cuối link khi gửi.</p></div></div>`}
  m.innerHTML=h;renderNav();sync();scrollTo(0,y);if(view==='wm')wmPreview();
 }
 
 /* ============ Logo bản quyền ============ */
 let wmBg='photo';const imgCache=new Map();
-function loadImg(src){if(!imgCache.has(src))imgCache.set(src,new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}));return imgCache.get(src)}
+const wmSig=w=>JSON.stringify([w.logo||'',w.mau,+w.doMo,+w.kichThuoc,+w.leMep,w.viTri]);
+function wmScope(d){const w=d.settings.banQuyen,s=new Set();if(!w.bat)return s;d.projects.forEach(p=>{if(w.thuVien)IMG_KEYS.forEach(k=>(p[k]||[]).forEach(v=>s.add(v)));if(w.anhBia&&p.anhBia)s.add(p.anhBia);if(w.anhClay&&p.anhClay)s.add(p.anhClay)});return s}
+/* Tình trạng logo trên ảnh đã đăng (không cần mạng) */
+function wmStatus(){
+ if(!data)return{todo:0,stuck:[],ok:0};
+ const s=data.settings,sig=wmSig(s.banQuyen),want=wmScope(data),la=s.logoAnh||{},kg=new Set(s.anhKhongGoc||[]),gocOk=!!(cfg.goc&&cfg.goc.ok);
+ let todo=0,ok=0;const stuck=[];
+ const all=new Set(data.projects.flatMap(projImgs).filter(isImg));
+ for(const p of all){
+  const f=pending.get(p);if(f&&!f.done)continue;
+  const has=p in la,cur=la[p]===sig,w=want.has(p);
+  if(w&&has&&cur){ok++;continue}
+  if(w&&!has){todo++;continue}
+  if((w&&has&&!cur)||(!w&&has)){if(gocOk&&!kg.has(p))todo++;else stuck.push(p)}
+ }
+ return{todo,stuck,ok};
+}
+function viewWM(){
+ const s=data.settings,w=s.banQuyen,B='d.settings.banQuyen.',st=wmStatus(),g=cfg.goc||{};
+ const stuckProj=[...new Set(st.stuck.map(p=>data.projects.find(x=>projImgs(x).includes(p))?.ten).filter(Boolean))];
+ const gocBox=cfg.demo?'<p class="mute">Chế độ thử: không kiểm tra kho ảnh gốc.</p>':g.ok?`<p class="okline">✓ Đã kết nối kho ảnh gốc riêng tư <b>${esc(cfg.owner)}/${esc(g.repo)}</b>. Khi bạn đổi logo hoặc cài đặt, mọi ảnh đã gắn logo sẽ tự được in lại khi bấm "Đăng lên web".</p>`
+  :`<p class="badline" style="margin-bottom:12px">${g.reason==='public'?`Kho <b>${esc(g.repo)}</b> đang để <b>công khai</b>. Ảnh gốc cần được cất ở kho <b>riêng tư (Private)</b>.`:`Chưa kết nối kho ảnh gốc <b>${esc(s.khoAnhGoc)}</b>.`} Chưa kết nối thì logo chỉ in lên ảnh mới tải, và đổi logo sẽ không cập nhật được ảnh cũ.</p>
+  <details class="inl" open><summary>Cách kết nối (làm 1 lần, khoảng 2 phút)</summary><ol>
+  <li>Mở <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>. Repository name: <code>${esc(s.khoAnhGoc)}</code>. Chọn <b>Private</b>. Bấm <b>Create repository</b>.</li>
+  <li>Mở <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a>, bấm vào token <code>quan-tri-web</code> → <b>Edit</b>.</li>
+  <li>Ở <b>Repository access</b>, chọn thêm kho <code>${esc(s.khoAnhGoc)}</code> (giữ nguyên kho web). Quyền <b>Contents: Read and write</b> giữ nguyên. Bấm <b>Update</b>.</li>
+  <li>Quay lại đây bấm <b>Kiểm tra lại</b>.</li></ol></details>
+  <div class="row2" style="margin-top:16px">${inp('Tên kho ảnh gốc','d.settings.khoAnhGoc',{hint:'Mặc định: anh-goc'})}</div><button class="btn sm" data-a="gocchk">Kiểm tra lại</button>`;
+ return `<div class="narrow"><div class="hd"><h2>Logo <em>bản quyền</em></h2></div>
+ <div class="sec"><h3>Tự động gắn logo lên ảnh</h3>${chk('Bật: tự động in logo lên ảnh khi đăng lên web',B+'bat')}<p class="hint" style="margin:-10px 0 24px">Logo được in vào file ảnh trên web, nên người tải ảnh về cũng thấy logo. Ảnh gốc (chưa có logo) được cất ở kho riêng tư để in lại khi bạn đổi logo.</p>
+ <div class="f"><label>Logo</label><div class="drop" data-drop-logo="1"><div class="imgf"><div class="pv wmpv"><img src="${esc(w.logo?imgUrl(w.logo):DEF_LOGO)}" alt=""></div><div><div class="acts"><button class="btn sm" data-a="wmlogo">Tải logo khác</button>${w.logo?'<button class="btn sm ghost" data-a="wmdef">Dùng logo mặc định</button>':''}</div><p class="dh2" style="margin-top:10px">hoặc kéo thả file logo vào khung này</p></div></div></div><p class="hint">${w.logo?'Đang dùng logo bạn tải lên.':'Đang dùng logo mặc định (biểu tượng ở góc trái web).'} Nên dùng file PNG nền trong suốt.</p></div>
+ ${sel('Màu logo',B+'mau',[['goc','Giữ màu gốc'],['trang','Trắng'],['den','Đen']])}${rng('Độ mờ (opacity)',B+'doMo',5,100)}${rng('Kích thước (so với chiều rộng ảnh)',B+'kichThuoc',4,40)}${rng('Khoảng cách tới mép ảnh',B+'leMep',0,12)}
+ <div class="f"><label>Vị trí logo trên ảnh</label><div class="pos">${WMPOS.map(v=>`<button class="${w.viTri===v?'on':''}" data-a="wmpos" data-v="${v}" aria-label="${v==='mc'?'Chính giữa':'Vị trí '+WMN[v[0]]+' '+WMN[v[1]]}"><i></i></button>`).join('')}</div></div>
+ <div class="f"><label>Áp dụng cho</label>${chk('Ảnh phối cảnh, bản vẽ, ảnh thực tế',B+'thuVien')}${chk('Ảnh bìa dự án',B+'anhBia')}${chk('Ảnh mô hình trắng',B+'anhClay')}</div></div>
+ <div class="sec"><h3>Tình trạng ảnh trên web</h3><div class="stat"><div><b>${st.ok}</b><span>ảnh đã có logo đúng cài đặt hiện tại</span></div><div><b>${st.todo}</b><span>ảnh sẽ được cập nhật logo khi bấm "Đăng lên web"</span></div>${st.stuck.length?`<div><b>${st.stuck.length}</b><span>ảnh không đổi được logo</span></div>`:''}</div>
+ ${st.stuck.length?`<p class="hint">${st.stuck.length} ảnh đã được in logo trước khi có kho ảnh gốc${cfg.goc&&cfg.goc.ok?'':' (hoặc kho chưa kết nối)'}, nên không còn bản sạch để in logo mới. Muốn đổi logo cho các ảnh này, hãy mở dự án, xóa ảnh đó và tải lại ảnh gốc. Dự án liên quan: <b>${stuckProj.map(esc).join(', ')||'—'}</b>.</p>`:''}</div>
+ <div class="sec"><h3>Kho ảnh gốc riêng tư</h3>${gocBox}</div>
+ <div class="sec"><h3>Xem trước</h3><div class="wbg">${[['photo','Ảnh mẫu'],['light','Nền sáng'],['dark','Nền tối']].map(([v,t])=>`<button class="btn sm ghost${wmBg===v?' on':''}" data-a="wmbg" data-v="${v}">${t}</button>`).join('')}</div><canvas id="wmc" width="960" height="600"></canvas><p class="hint">Hình xem trước mô phỏng đúng vị trí, độ mờ và kích thước sẽ in lên ảnh.</p></div></div>`;
+}
+function loadImg(src){if(!imgCache.has(src))imgCache.set(src,new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src}));return imgCache.get(src)}
 async function logoImg(w){try{return await loadImg(w.logo?imgUrl(w.logo):DEF_LOGO)}catch(e){return loadImg(DEF_LOGO)}}
 function tint(img,mau){const W0=img.naturalWidth||img.width||600,H0=img.naturalHeight||img.height||600,k=Math.min(1,800/Math.max(W0,H0)),c=document.createElement('canvas');c.width=Math.round(W0*k);c.height=Math.round(H0*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);if(mau!=='goc'){x.globalCompositeOperation='source-in';x.fillStyle=mau==='den'?'#000':'#fff';x.fillRect(0,0,c.width,c.height)}return c}
 function drawWM(x,W,H,lg,w){const lw=W*w.kichThuoc/100,lh=lw*lg.height/lg.width,m=W*w.leMep/100,r=w.viTri[0],c=w.viTri[1];const px=c==='l'?m:c==='r'?W-lw-m:(W-lw)/2,py=r==='t'?m:r==='b'?H-lh-m:(H-lh)/2;x.save();x.globalAlpha=Math.max(0,Math.min(1,w.doMo/100));x.drawImage(lg,px,py,lw,lh);x.restore()}
@@ -253,112 +392,236 @@ function scene(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'
 async function wmPreview(){const c=$('#wmc');if(!c)return;const w=data.settings.banQuyen,lg=tint(await logoImg(w),w.mau),x=c.getContext('2d'),W=c.width,H=c.height;
  if(wmBg==='light'){x.fillStyle='#e9e6e0';x.fillRect(0,0,W,H)}else if(wmBg==='dark'){x.fillStyle='#1d1c1a';x.fillRect(0,0,W,H)}else scene(x,W,H);
  drawWM(x,W,H,lg,w)}
-async function bake(blob,lg,w){const bmp=await createImageBitmap(blob),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const x=c.getContext('2d');x.drawImage(bmp,0,0);drawWM(x,c.width,c.height,lg,w);const out=await new Promise(r=>c.toBlob(r,blob.type,.9));if(!out||out.type!==blob.type)throw new Error('encode');return out}
-async function prepWM(files){
- const w=data.settings.banQuyen,done=new Set();if(!w||!w.bat)return done;
- const dg=new Set(data.settings.daGanLogo||[]),gal=new Set(),cov=new Set(),cl=new Set();data.projects.forEach(p=>{['thuVien','banVe','anhThucTe'].forEach(k=>(p[k]||[]).forEach(v=>gal.add(v)));cov.add(p.anhBia);cl.add(p.anhClay)});
- const todo=files.filter(([k,f])=>!f.baked&&!dg.has(k)&&/^image\//.test(f.blob.type)&&((w.thuVien&&gal.has(k))||(w.anhBia&&cov.has(k))||(w.anhClay&&cl.has(k))));
- if(!todo.length)return done;
- const lg=tint(await logoImg(w),w.mau);for(const [k,f] of todo){f.out=await bake(f.blob,lg,w);done.add(k)}return done}
-function wmEligible(){const w=data.settings.banQuyen,dg=new Set(data.settings.daGanLogo||[]),out=[];
- const add=(p,on)=>{const f=pending.get(p);if(on&&p&&/^uploads\//.test(p)&&!dg.has(p)&&!(f&&!f.done)&&!out.includes(p))out.push(p)};
- data.projects.forEach(p=>{['thuVien','banVe','anhThucTe'].forEach(k=>(p[k]||[]).forEach(v=>add(v,w.thuVien)));add(p.anhBia,w.anhBia);add(p.anhClay,w.anhClay)});return out}
-async function wmApplyOld(btn){
- const w=data.settings.banQuyen,list=wmEligible();if(!list.length){toast('Không có ảnh đã đăng nào cần gắn logo.');return}
- if(!await ask(`Gắn logo lên ${list.length} ảnh đã đăng? Các ảnh này sẽ được thay bằng bản có logo sau khi bạn bấm "Đăng lên web". Logo được in cố định, không gỡ lại được.`,'Gắn logo'))return;
- btn.disabled=true;btn.textContent='Đang xử lý ảnh…';
- try{
-  const lg=tint(await logoImg(w),w.mau),map={};
-  for(const p of list){const src=pending.get(p)?.blob||await(await fetch('../'+p,{cache:'no-store'})).blob(),out=await bake(src,lg,w),ext=out.type==='image/jpeg'?'jpg':out.type==='image/png'?'png':'webp',np=`uploads/${rnd()}.${ext}`;pending.set(np,{blob:out,url:URL.createObjectURL(out),baked:true});map[p]=np}
-  data.projects.forEach(pr=>{['anhBia','anhClay'].forEach(k=>{if(map[pr[k]])pr[k]=map[pr[k]]});['thuVien','banVe','anhThucTe'].forEach(k=>{pr[k]=(pr[k]||[]).map(v=>map[v]||v)})});
-  data.settings.daGanLogo=[...new Set([...(data.settings.daGanLogo||[]),...Object.values(map)])];
-  toast(`Đã gắn logo lên ${list.length} ảnh. Bấm "Đăng lên web" để cập nhật.`);
- }catch(e){console.error(e);toast('Không xử lý được một số ảnh. Hãy thử lại hoặc tải lại ảnh gốc.',1)}
- render()}
+async function bake(blob,lg,w){const bmp=await createImageBitmap(blob),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const x=c.getContext('2d');x.drawImage(bmp,0,0);drawWM(x,c.width,c.height,lg,w);const t=/^image\/(webp|jpeg|png)$/.test(blob.type)?blob.type:'image/webp';const out=await new Promise(r=>c.toBlob(r,t,.9));if(!out)throw new Error('encode');return out}
+/* Kho ảnh gốc */
+async function gocCheck(){
+ cfg.goc={ok:false,repo:data.settings.khoAnhGoc||'anh-goc'};
+ try{const r=await gh(gp());if(r.permissions&&!r.permissions.push)cfg.goc.reason='perm';else if(!r.private)cfg.goc.reason='public';else Object.assign(cfg.goc,{ok:true,branch:r.default_branch||'main'})}
+ catch(e){cfg.goc.reason=e.status===404?'missing':'err'}
+}
+async function gocTree(){
+ try{const t=await gh(`${gp()}/git/trees/${encodeURIComponent(cfg.goc.branch)}?recursive=1`);return new Set((t.tree||[]).map(x=>x.path))}
+ catch(e){if(e.status===404||e.status===409)return new Set();throw e}
+}
+async function gocCommit(ups,dels,say){
+ if(!ups.length&&!dels.length)return;
+ const G=gp(),br=cfg.goc.branch;let head=null,base=null;
+ const read=async()=>{try{const ref=await gh(`${G}/git/ref/heads/${encodeURIComponent(br)}`);head=ref.object.sha;base=(await gh(`${G}/git/commits/${head}`)).tree.sha}catch(e){if(e.status!==404&&e.status!==409)throw e}};
+ await read();
+ if(!head){await gh(`${G}/contents/README.md`,{method:'PUT',body:JSON.stringify({message:'Khởi tạo kho ảnh gốc',content:b64enc('Kho ảnh gốc (chưa gắn logo) cho trang portfolio. Trang quản trị tự quản lý kho này, vui lòng không sửa tay.\n'),branch:br})});await read()}
+ const tree=[];let n=0;
+ for(const [path,blob] of ups){say(`Cất ảnh gốc ${++n}/${ups.length}…`);const bl=await gh(`${G}/git/blobs`,{method:'POST',body:JSON.stringify({content:await blobB64(blob),encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
+ dels.forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}));
+ const nt=await gh(`${G}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:base,tree})});
+ const nc=await gh(`${G}/git/commits`,{method:'POST',body:JSON.stringify({message:'Cập nhật ảnh gốc',tree:nt.sha,parents:[head]})});
+ await gh(`${G}/git/refs/heads/${encodeURIComponent(br)}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+}
+/* Quyết định logo cho từng ảnh khi đăng. files: [[đường dẫn,{blob, out}]] — blob là ảnh gốc, out là bản đăng lên web */
+async function applyWM(d,files,say){
+ const s=d.settings,w=s.banQuyen,sig=wmSig(w),want=wmScope(d),la=Object.assign({},s.logoAnh||{}),pend=new Map(files);
+ const gocOk=!!(cfg.goc&&cfg.goc.ok),goc=gocOk?await gocTree():null,ups=[],stuck=[];
+ const all=[...new Set(d.projects.flatMap(projImgs).filter(isImg))];
+ let lg=null;const logo=async()=>lg||(lg=tint(await logoImg(w),w.mau));
+ const pub=async p=>(await fetch('../'+p,{cache:'reload'})).blob();
+ let n=0;
+ for(const p of all){
+  const wn=want.has(p),f=pend.get(p);
+  if(f){if(wn){say(`Gắn logo ${++n}…`);f.out=await bake(f.blob,await logo(),w);la[p]=sig;if(goc)ups.push([p,f.blob])}else{f.out=null;delete la[p]}continue}
+  const has=p in la,cur=la[p]===sig;
+  if(wn&&has&&cur)continue;
+  if(!wn&&!has)continue;
+  let orig=null;
+  if(!has){orig=await pub(p);if(goc&&!goc.has(p))ups.push([p,orig])}
+  else if(goc&&goc.has(p))orig=await ghRaw(`${gp()}/contents/${p.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(cfg.goc.branch)}`);
+  if(!orig){stuck.push(p);continue}
+  say(`Cập nhật logo ${++n}…`);
+  const out=wn?await bake(orig,await logo(),w):orig;
+  files.push([p,{blob:orig,out,url:''}]);if(d.anhNho)delete d.anhNho[p];
+  if(wn)la[p]=sig;else delete la[p];
+ }
+ const used=new Set(all);
+ s.logoAnh=Object.fromEntries(Object.entries(la).filter(([p])=>used.has(p)));
+ s.anhKhongGoc=stuck;
+ /* ảnh gốc không còn dùng thì dọn khỏi kho riêng tư */
+ const dels=goc?[...goc].filter(p=>/^uploads\//.test(p)&&!used.has(p)):[];
+ return{ups,dels};
+}
 
 /* ============ Trình sửa dự án ============ */
 function openEditor(i){
- editIdx=i;editing=i<0?{slug:'',ten:'',loai:'',diaDiem:'',nam:String(new Date().getFullYear()),dienTich:'',phanMem:'',noiBat:true,moTa:'',anhBia:'',anhClay:'',thuVien:[],banVe:[],vatLieu:'',anhThucTe:[],_new:1}:Object.assign(clone(data.projects[i]),{_touched:1});
+ editIdx=i;editing=i<0?{slug:'',ten:'',loai:cats()[0]?.ten||'',theLoai:'',diaDiem:'',nam:String(new Date().getFullYear()),dienTich:'',phanMem:'',noiBat:true,moTa:'',anhBia:'',anhClay:'',thuVien:[],banVe:[],vatLieu:'',anhThucTe:[],_new:1}:Object.assign(clone(data.projects[i]),{_touched:1});
  drawer();
 }
+function galF(k,label,btn,hint){return `<div class="f"><label>${label}</label><div class="drop" data-drop-k="${k}"><div class="gal" data-sl="g-${k}" data-sg="g-${k}">${e_gal(k)}</div><div class="galf"><button class="btn sm" data-a="gadd" data-k="${k}">${btn}</button><span class="dh2">hoặc kéo thả nhiều ảnh vào khung này</span></div></div>${hint?`<p class="hint">${hint}</p>`:''}</div>`}
 function drawer(){
  let d=$('#dr');if(!d){d=document.createElement('div');d.id='dr';document.body.append(d);document.body.style.overflow='hidden'}
- const cats=[...new Set([...data.projects.map(p=>p.loai),'Kiến trúc','Nội thất','Thương mại','Ngoại thất','Cảnh quan','Animation'].filter(Boolean))];
  const keep=d.firstElementChild?d.firstElementChild.scrollTop:0;
- d.innerHTML=`<div><div class="dh"><h3 style="font-size:24px">${editIdx<0?'Dự án mới':'Sửa dự án'}</h3><button class="ib" data-a="dclose" aria-label="Đóng">✕</button></div><div class="db">
+ const cl=cats().map(c=>[c.ten,c.ten]);if(editing.loai&&!catOf(editing.loai))cl.push([editing.loai,editing.loai]);
+ const sub=(catOf(editing.loai)?.theLoai||[]).map(t=>[t,t]);if(editing.theLoai&&!sub.some(x=>x[0]===editing.theLoai))sub.push([editing.theLoai,editing.theLoai]);
+ d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${editIdx<0?'Dự án mới':'Sửa dự án'}"><div class="dh"><h3 style="font-size:24px">${editIdx<0?'Dự án mới':'Sửa dự án'}</h3><button class="ib" data-a="dclose" aria-label="Đóng">✕</button></div><div class="db"><div class="cola">
  ${inp('Tên dự án *','e.ten',{ph:'Ví dụ: Biệt thự ven hồ'})}
- <div class="row2">${inp('Loại hình','e.loai',{list:'cats',ph:'Kiến trúc, Nội thất…'})}${inp('Năm','e.nam')}${inp('Địa điểm','e.diaDiem')}${inp('Diện tích','e.dienTich',{ph:'420 m²'})}</div>
- <datalist id="cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <div class="row2">${sel('Mục',`e.loai`,[['','— Chưa phân loại —'],...cl],' data-re="1"')}${sel('Thể loại',`e.theLoai`,[['','— Không chọn —'],...sub])}</div>
+ <p class="hint" style="margin:-12px 0 20px">Thêm hoặc sửa mục và thể loại ở <a href="#" data-a="gocats">Danh mục</a>.</p>
+ <div class="row2">${inp('Năm','e.nam')}${inp('Diện tích','e.dienTich',{ph:'420 m²'})}</div>
+ ${inp('Địa điểm','e.diaDiem')}
  ${inp('Phần mềm sử dụng','e.phanMem',{ph:'SketchUp, V-Ray, Photoshop'})}
- ${inp('Mô tả dự án','e.moTa',{area:1,rows:6,hint:'Xuống dòng để tách đoạn. Đoạn đầu được hiển thị chữ lớn.'})}
- ${imgF('Ảnh bìa *','e.anhBia','main','Ảnh đại diện của dự án, hiện ở trang chủ và danh sách. Ảnh được tự nén để web tải nhanh.')}
- ${imgF('Ảnh mô hình trắng (không bắt buộc)','e.anhClay','main','Cùng góc nhìn với ảnh bìa. Có ảnh này, trang dự án sẽ có thanh kéo so sánh trước/sau.')}
- <div class="f"><label>Ảnh phối cảnh</label><div class="gal">${e_gal('thuVien')}</div><button class="btn sm" data-a="gadd" data-k="thuVien">+ Thêm ảnh</button><p class="hint">Có thể chọn nhiều ảnh cùng lúc. Thứ tự ở đây là thứ tự hiển thị.</p></div>
- <div class="f"><label>Mặt bằng &amp; bản vẽ (không bắt buộc)</label><div class="gal">${e_gal('banVe')}</div><button class="btn sm" data-a="gadd" data-k="banVe">+ Thêm bản vẽ</button><p class="hint">Mặt bằng, mặt đứng, mặt cắt, chi tiết. Nên xuất ảnh nền trắng (JPG/PNG).</p></div>
+ ${inp('Mô tả / ý tưởng thiết kế','e.moTa',{area:1,rows:6,hint:'Xuống dòng để tách đoạn. Đoạn đầu được hiển thị chữ lớn.'})}
  ${inp('Vật liệu (không bắt buộc)','e.vatLieu',{area:1,rows:4,ph:'Đá travertine — ốp tường ngoài\nGỗ sồi tự nhiên — sàn, trần',hint:'Mỗi dòng một vật liệu, dạng: Tên vật liệu — vị trí sử dụng.'})}
- <div class="f"><label>Ảnh thực tế (không bắt buộc)</label><div class="gal">${e_gal('anhThucTe')}</div><button class="btn sm" data-a="gadd" data-k="anhThucTe">+ Thêm ảnh thực tế</button><p class="hint">Ảnh chụp công trình sau khi hoàn thiện, nếu có.</p></div>
  <label class="chk"><input type="checkbox" data-p="e.noiBat"${editing.noiBat?' checked':''}> Hiển thị ở trang chủ (dự án tiêu biểu)</label>
  ${inp('Đường dẫn dự án','e.slug',{hint:editIdx<0?'Tự tạo từ tên. Link dự án: <b>'+esc(siteUrl())+'du-an/<span id="sg">'+esc(editing.slug||'...')+'</span>/</b>':'Đổi đường dẫn sẽ làm link cũ đã gửi cho khách không mở được nữa.'})}
- </div><div class="df"><button class="btn bad" data-a="${editIdx<0?'dclose':'pdel2'}">${editIdx<0?'Hủy':'Xóa dự án'}</button><div style="display:flex;gap:10px"><button class="btn ghost" data-a="dclose">Đóng</button><button class="btn pri" data-a="dsave">Xong</button></div></div></div>`;
+ </div><div class="colb">
+ ${imgF('Ảnh bìa *','e.anhBia','main','Ảnh đại diện của dự án, hiện ở trang chủ và danh sách.')}
+ ${imgF('Ảnh mô hình trắng (không bắt buộc)','e.anhClay','main','Cùng góc nhìn với ảnh bìa, để có thanh kéo so sánh trước/sau.')}
+ ${galF('thuVien','Ảnh phối cảnh','+ Thêm ảnh','Kéo ⠿ để đổi thứ tự hiển thị.')}
+ ${galF('banVe','Mặt bằng &amp; bản vẽ (không bắt buộc)','+ Thêm bản vẽ','Mặt bằng, mặt đứng, mặt cắt, chi tiết. Nên xuất ảnh nền trắng.')}
+ ${galF('anhThucTe','Ảnh thực tế (không bắt buộc)','+ Thêm ảnh thực tế','Ảnh chụp công trình sau khi hoàn thiện, nếu có.')}
+ </div></div><div class="df"><button class="btn bad" data-a="${editIdx<0?'dclose':'pdel2'}">${editIdx<0?'Hủy':'Xóa dự án'}</button><div style="display:flex;gap:10px"><button class="btn ghost" data-a="dclose">Đóng</button><button class="btn pri" data-a="dsave">Xong</button></div></div></div>`;
  d.firstElementChild.scrollTop=keep;
 }
-const e_gal=k=>(editing[k]||[]).map((v,i)=>`<div class="gi"><img src="${esc(imgUrl(v))}" alt=""><div class="bar"><button data-a="mv" data-p="e.${k}" data-i="${i}" data-d="-1" aria-label="Trước">←</button><button data-a="mv" data-p="e.${k}" data-i="${i}" data-d="1" aria-label="Sau">→</button><button data-a="rm" data-p="e.${k}" data-i="${i}" aria-label="Xóa">✕</button></div></div>`).join('')||'<p class="hint" style="grid-column:1/-1;margin:0">Chưa có ảnh.</p>';
+const e_gal=k=>(editing[k]||[]).map((v,i)=>`<div class="gi" data-si="${i}"><img src="${esc(imgUrl(v))}" alt="" draggable="false"><div class="bar"><button data-drag aria-label="Kéo để sắp xếp" title="Kéo để sắp xếp">${I.drag}</button><span style="display:flex"><button data-a="mv" data-p="e.${k}" data-i="${i}" data-d="-1" aria-label="Lên trước">←</button><button data-a="mv" data-p="e.${k}" data-i="${i}" data-d="1" aria-label="Ra sau">→</button><button data-a="rm" data-p="e.${k}" data-i="${i}" aria-label="Xóa ảnh">✕</button></span></div></div>`).join('');
 function closeDrawer(){$('#dr')?.remove();document.body.style.overflow='';editing=null}
 function saveEditor(){
  const e=editing;if(!e.ten.trim()){toast('Hãy nhập tên dự án.',1);return}
  if(!e.anhBia){toast('Hãy chọn ảnh bìa cho dự án.',1);return}
  let s=slugify(e.slug||e.ten);const others=data.projects.filter((_,i)=>i!==editIdx).map(p=>p.slug);let n=s,k=2;while(others.includes(n))n=s+'-'+k++;e.slug=n;
  delete e._new;delete e._touched;
- if(editIdx<0)data.projects.push(e);else data.projects[editIdx]=e;
+ if(editIdx<0){/* dự án mới: đặt cuối mục của nó */const last=data.projects.map(p=>p.loai).lastIndexOf(e.loai);data.projects.splice(last<0?data.projects.length:last+1,0,e)}else data.projects[editIdx]=e;
  closeDrawer();view='projects';render();toast('Đã ghi nhận. Bấm "Đăng lên web" để cập nhật trang web.');
 }
-function ask(msg,ok='Xóa'){return new Promise(res=>{const m=document.createElement('div');m.id='mo';m.innerHTML=`<div role="alertdialog"><h3 style="font-size:24px">Xác nhận</h3><p>${esc(msg)}</p><div class="acts"><button class="btn ghost" data-r="0">Hủy</button><button class="btn bad" data-r="1">${ok}</button></div></div>`;m.onclick=e=>{const r=e.target.closest('[data-r]');if(r){m.remove();res(r.dataset.r==='1')}else if(e.target===m){m.remove();res(false)}};document.body.append(m)})}
+function ask(msg,ok='Xóa'){return new Promise(res=>{const m=document.createElement('div');m.id='mo';m.innerHTML=`<div role="alertdialog"><h3 style="font-size:24px">Xác nhận</h3><p>${esc(msg)}</p><div class="acts"><button class="btn ghost" data-r="0">Hủy</button><button class="btn bad" data-r="1">${ok}</button></div></div>`;m.onclick=e=>{const r=e.target.closest('[data-r]');if(r){m.remove();res(r.dataset.r==='1')}else if(e.target===m){m.remove();res(false)}};document.body.append(m);m.querySelector('[data-r="1"]').focus()})}
+
+/* ============ Kéo thả sắp xếp (chuột và cảm ứng) ============ */
+let sd=null;
+document.addEventListener('pointerdown',e=>{
+ const h=e.target.closest('[data-drag]');if(!h||(e.pointerType==='mouse'&&e.button!==0))return;
+ const it=h.closest('[data-si]'),ls=it&&it.parentElement;if(!ls||!ls.dataset.sl)return;
+ e.preventDefault();sd={it,g:ls.dataset.sg,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,on:false,id:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+ if(!sd||e.pointerId!==sd.id)return;sd.x=e.clientX;sd.y=e.clientY;
+ if(!sd.on){if(Math.hypot(e.clientX-sd.x0,e.clientY-sd.y0)<6)return;dragStart()}
+ dragMove();e.preventDefault();
+},{passive:false});
+function dragStart(){
+ const r=sd.it.getBoundingClientRect();sd.on=true;sd.dx=sd.x0-r.left;sd.dy=sd.y0-r.top;
+ const ph=document.createElement('div');ph.className='ph-drop';ph.style.height=r.height+'px';sd.ph=ph;sd.it.after(ph);
+ Object.assign(sd.it.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',zIndex:200,pointerEvents:'none',margin:0});
+ sd.it.classList.add('dragging');document.body.classList.add('sorting');
+ const loop=()=>{if(!sd||!sd.on)return;const sc=$('#dr>div')||document.scrollingElement,ey=sd.y,H=innerHeight;let v=0;const moved=Math.abs(ey-sd.y0)>40;if(moved&&ey<56)v=-Math.ceil((56-ey)/5);else if(moved&&ey>H-56)v=Math.ceil((ey-H+56)/5);if(v){sc.scrollTop+=v;dragMove()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+function dragMove(){
+ const {x,y}=sd;sd.it.style.left=(x-sd.dx)+'px';sd.it.style.top=(y-sd.dy)+'px';
+ const el=document.elementFromPoint(x,y),lst=el&&el.closest(`[data-sg="${CSS.escape(sd.g)}"]`);if(!lst)return;
+ const t=el.closest('[data-si]');
+ if(t&&t!==sd.it&&t.parentElement===lst){const r=t.getBoundingClientRect(),row=lst.dataset.sg==='cats';const before=row?y<r.top+r.height/2:(y<r.top+r.height*.2?true:y>r.bottom-r.height*.2?false:x<r.left+r.width/2);before?t.before(sd.ph):t.after(sd.ph);return}
+ if(!t){const items=[...lst.children].filter(c=>c.dataset.si!==undefined&&c!==sd.it);if(!items.length){if(lst.classList.contains('emp'))lst.textContent='';lst.append(sd.ph);return}const last=items[items.length-1],r=last.getBoundingClientRect();if(y>r.bottom||(y>r.top&&x>r.right))last.after(sd.ph)}
+}
+function dragEnd(e){
+ if(!sd||e.pointerId!==sd.id)return;const s=sd;sd=null;if(!s.on)return;
+ s.ph.replaceWith(s.it);s.it.removeAttribute('style');s.it.classList.remove('dragging');document.body.classList.remove('sorting');
+ const lists=$$(`[data-sg="${CSS.escape(s.g)}"]`).map(l=>({l,ids:[...l.children].filter(c=>c.dataset.si!==undefined).map(c=>+c.dataset.si)}));
+ onSort(s.g,lists);
+}
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-drag]'))e.preventDefault()});
+document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);
+function onSort(g,lists){
+ if(g==='p'){
+  const old=data.projects,out=[];
+  for(const {l,ids} of lists){const cat=l.dataset.cat;for(const i of ids){const p=old[i];if(p.loai!==cat){p.loai=cat;if(p.theLoai&&!(catOf(cat)?.theLoai||[]).includes(p.theLoai))p.theLoai='';}out.push(p)}}
+  if(out.length===old.length)data.projects=out;render();
+ }else if(g==='cats'){const old=cats();data.settings.danhMuc=lists[0].ids.map(i=>old[i]);render()}
+ else if(g.startsWith('g-')){const k=g.slice(2),old=editing[k];editing[k]=lists[0].ids.map(i=>old[i]);drawer()}
+}
+
+/* ============ Kéo thả ảnh từ máy tính ============ */
+const dz=t=>t&&t.closest&&t.closest('[data-drop],[data-drop-k],[data-drop-logo]');
+const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+document.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();const z=dz(e.target);$$('.drop.over').forEach(x=>x!==z&&x.classList.remove('over'));if(z){z.classList.add('over');e.dataTransfer.dropEffect='copy'}else e.dataTransfer.dropEffect='none'});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget||!dz(e.relatedTarget))$$('.drop.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('drop',async e=>{
+ if(!hasFiles(e))return;e.preventDefault();$$('.drop.over').forEach(x=>x.classList.remove('over'));
+ const z=dz(e.target);if(!z)return;
+ const files=[...e.dataTransfer.files].filter(f=>/^image\//.test(f.type));
+ if(!files.length){toast('Chỉ nhận file ảnh (JPG, PNG, WebP).',1);return}
+ z.classList.add('busy');
+ try{
+  if(z.dataset.dropLogo){await setLogo(files[0]);return}
+  if(z.dataset.drop){if(files.length>1)toast('Ô này chỉ nhận 1 ảnh, mình dùng ảnh đầu tiên.');const r=await addImgs([files[0]],IMGO[z.dataset.o]);if(r[0])set(z.dataset.drop,r[0]);editing?drawer():render();return}
+  if(z.dataset.dropK){const k=z.dataset.dropK,r=await addImgs(files,IMGO.main);(editing[k]=editing[k]||[]).push(...r);drawer();if(r.length)toast(`Đã thêm ${r.length} ảnh.`)}
+ }finally{z.classList.remove('busy')}
+});
+async function setLogo(file){
+ try{const u=URL.createObjectURL(file),im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}),w0=im.naturalWidth||600,h0=im.naturalHeight||600,k=Math.min(1,800/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/png')),path=`uploads/logo-${rnd()}.png`;pending.set(path,{blob,url:URL.createObjectURL(blob)});data.settings.banQuyen.logo=path;render();toast('Đã đổi logo. Khi đăng, mọi ảnh đã gắn logo sẽ được in lại với logo mới.')}
+ catch(e){toast('Không đọc được file logo. Hãy dùng PNG hoặc SVG.',1)}
+}
 
 /* ============ Sự kiện ============ */
+function renameCat(i,v){const c=cats()[i],old=c.ten;c.ten=v;data.projects.forEach(p=>{if(p.loai===old)p.loai=v})}
+function renameSub(i,j,v){const c=cats()[i],old=c.theLoai[j];c.theLoai[j]=v;data.projects.forEach(p=>{if(p.loai===c.ten&&p.theLoai===old)p.theLoai=v})}
+function addSub(i,el){const v=el.value.trim();if(!v)return;const c=cats()[i];if(c.theLoai.some(t=>t.toLowerCase()===v.toLowerCase())){toast('Thể loại này đã có.',1);return}c.theLoai.push(v);el.value='';render();const n=document.querySelector(`[data-subadd="${i}"]`);n&&n.focus()}
 document.addEventListener('input',e=>{
- const t=e.target,p=t.dataset.p;if(!p)return;
+ const t=e.target;
+ if(t.dataset.cat!==undefined){renameCat(+t.dataset.cat,t.value);sync();return}
+ if(t.dataset.sub!==undefined){const [i,j]=t.dataset.sub.split('.').map(Number);renameSub(i,j,t.value);sync();return}
+ const p=t.dataset.p;if(!p)return;
  let v=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;if(t.dataset.csv)v=v.split(',').map(s=>s.trim()).filter(Boolean);
  set(p,v);
  if(t.type==='range'){const o=t.parentElement.querySelector('output');if(o)o.textContent=v+'%'}
+ if(p==='e.loai'){editing.theLoai='';drawer();return}
  if(p==='e.ten'&&editing._new&&!editing._touched){editing.slug=slugify(v);const si=document.querySelector('[data-p="e.slug"]');if(si)si.value=editing.slug;const sg=$('#sg');if(sg)sg.textContent=editing.slug}
  if(p==='e.slug'){editing._touched=1;const sg=$('#sg');if(sg)sg.textContent=slugify(v)}
  if(p.startsWith('d.'))sync();
- if(p.startsWith('d.settings.banQuyen'))wmPreview();
+ if(p.startsWith('d.settings.banQuyen')){wmPreview();const st=$('.stat');if(st&&view==='wm'){clearTimeout(window._wmr);window._wmr=setTimeout(render,500)}}
 });
-document.addEventListener('focusout',e=>{if(e.target.dataset?.p==='e.slug'){editing.slug=slugify(e.target.value);e.target.value=editing.slug}});
+document.addEventListener('keydown',e=>{
+ const t=e.target;
+ if(t.dataset&&t.dataset.subadd!==undefined&&e.key==='Enter'){e.preventDefault();addSub(+t.dataset.subadd,t)}
+ if(e.key==='Escape'&&$('#dr')&&!$('#mo'))$('#dr [data-a="dclose"]').click();
+});
+document.addEventListener('focusout',e=>{
+ const t=e.target;
+ if(t.dataset?.p==='e.slug'){editing.slug=slugify(t.value);t.value=editing.slug}
+ if(t.dataset?.subadd!==undefined&&t.value.trim())addSub(+t.dataset.subadd,t);
+ if(t.dataset?.cat!==undefined||t.dataset?.sub!==undefined){const v=t.value.trim();if(v!==t.value){t.dataset.cat!==undefined?renameCat(+t.dataset.cat,v):renameSub(...t.dataset.sub.split('.').map(Number),v);t.value=v}if(view==='cats')setTimeout(()=>{if(!document.activeElement?.closest?.('.catc'))render()},0)}
+});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,D=b.dataset,i=+D.i;
+ if(b.tagName==='A')e.preventDefault();
  const redraw=()=>editing?drawer():render();
  if(a==='nav'){view=D.v;render();scrollTo(0,0)}
+ else if(a==='gocats'){if(editing&&!await ask('Đóng khung sửa dự án để chuyển sang Danh mục? Các chỉnh sửa chưa bấm "Xong" sẽ mất.','Chuyển'))return;closeDrawer();view='cats';render();scrollTo(0,0)}
  else if(a==='theme'){const r=document.documentElement;const t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('dpt-theme',t)}catch(_){}}
- else if(a==='logout'){if(dirty()&&!await ask('Còn thay đổi chưa đăng lên web. Đăng xuất sẽ mất các thay đổi đó.','Vẫn đăng xuất'))return;try{localStorage.removeItem('dpt-admin');sessionStorage.removeItem('dpt-admin')}catch(_){}origJson=JSON.stringify(data);pending.clear();location.reload()}
+ else if(a==='logout'){if(dirty()&&!await ask('Còn thay đổi chưa đăng lên web. Đăng xuất sẽ mất các thay đổi đó.','Vẫn đăng xuất'))return;try{localStorage.removeItem('dpt-admin');sessionStorage.removeItem('dpt-admin')}catch(_){}origJson=JSON.stringify(data);pending.clear();data=null;location.reload()}
  else if(a==='publish')publish();
  else if(a==='pnew')openEditor(-1);
  else if(a==='pedit')openEditor(i);
+ else if(a==='pstar'){data.projects[i].noiBat=!data.projects[i].noiBat;render()}
  else if(a==='pdel'||a==='pdel2'){const k=a==='pdel2'?editIdx:i,p=data.projects[k];if(await ask(`Xóa dự án "${p.ten}"? Dự án sẽ biến mất khỏi web sau khi bạn bấm Đăng lên web.`)){data.projects.splice(k,1);closeDrawer();render();toast('Đã xóa dự án.')}}
- else if(a==='pmv'){const j=i+ +D.d;if(j<0||j>=data.projects.length)return;[data.projects[i],data.projects[j]]=[data.projects[j],data.projects[i]];render()}
  else if(a==='pcopy'){const u=siteUrl()+'du-an/'+data.projects[i].slug+'/';try{await navigator.clipboard.writeText(u);toast('Đã chép link: '+u)}catch(_){toast('Link dự án: '+u)}}
- else if(a==='dclose'){if(editing&&JSON.stringify(Object.assign({},editing,{_new:0,_touched:0}))!==JSON.stringify(Object.assign({},editIdx<0?{}:data.projects[editIdx],{_new:0,_touched:0}))&&editIdx>=0&&!await ask('Đóng mà không lưu các chỉnh sửa vừa rồi?','Đóng'))return;closeDrawer()}
+ else if(a==='dclose'){if(editing&&editIdx>=0&&JSON.stringify(Object.assign({},editing,{_new:0,_touched:0}))!==JSON.stringify(Object.assign({},data.projects[editIdx],{_new:0,_touched:0}))&&!await ask('Đóng mà không lưu các chỉnh sửa vừa rồi?','Đóng'))return;closeDrawer()}
  else if(a==='dsave')saveEditor();
+ else if(a==='catadd'){let n='Mục mới',k=2;while(catOf(n))n='Mục mới '+k++;cats().push({ten:n,theLoai:[]});render();const el=$$('[data-cat]').pop();el&&(el.focus(),el.select())}
+ else if(a==='catdel'){const c=cats()[i],n=data.projects.filter(p=>p.loai===c.ten).length;if(!await ask(n?`Xóa mục "${c.ten}"? ${n} dự án trong mục này sẽ chuyển sang "Chưa phân loại".`:`Xóa mục "${c.ten}"?`))return;data.projects.forEach(p=>{if(p.loai===c.ten){p.loai='';p.theLoai=''}});cats().splice(i,1);render()}
+ else if(a==='subdel'){const c=cats()[i],t=c.theLoai[+D.j],n=data.projects.filter(p=>p.loai===c.ten&&p.theLoai===t).length;if(n&&!await ask(`Xóa thể loại "${t}"? ${n} dự án đang dùng thể loại này sẽ không còn thể loại.`))return;data.projects.forEach(p=>{if(p.loai===c.ten&&p.theLoai===t)p.theLoai=''});c.theLoai.splice(+D.j,1);render()}
  else if(a==='add'){get(D.p).push(clone(BLANK[D.b]));render()}
  else if(a==='rm'){get(D.p).splice(i,1);redraw()}
  else if(a==='mv'){const arr=get(D.p),j=i+ +D.d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];redraw()}
  else if(a==='clr'){set(D.p,'');redraw()}
- else if(a==='pick'){const f=await chooser('image/*');if(!f.length)return;b.disabled=true;const r=await addImgs([f[0]],IMGO[D.o]);if(r[0])set(D.p,r[0]);redraw()}
- else if(a==='gadd'){const f=await chooser('image/*',true);if(!f.length)return;b.disabled=true;b.textContent='Đang xử lý ảnh…';const r=await addImgs(f,IMGO.main),k=D.k||'thuVien';(editing[k]=editing[k]||[]).push(...r);drawer()}
+ else if(a==='pick'){const f=await chooser('image/*');if(!f.length)return;const z=b.closest('.drop');z&&z.classList.add('busy');const r=await addImgs([f[0]],IMGO[D.o]);if(r[0])set(D.p,r[0]);redraw()}
+ else if(a==='gadd'){const f=await chooser('image/*',true);if(!f.length)return;const z=b.closest('.drop');z&&z.classList.add('busy');const r=await addImgs(f,IMGO.main),k=D.k||'thuVien';(editing[k]=editing[k]||[]).push(...r);drawer()}
  else if(a==='wmpos'){data.settings.banQuyen.viTri=D.v;render()}
  else if(a==='wmbg'){wmBg=D.v;render()}
- else if(a==='wmold')wmApplyOld(b);
  else if(a==='wmdef'){data.settings.banQuyen.logo='';render()}
- else if(a==='wmlogo'){const f=await chooser('image/png,image/webp,image/svg+xml,image/jpeg');if(!f[0])return;try{const u=URL.createObjectURL(f[0]),im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}),w0=im.naturalWidth||600,h0=im.naturalHeight||600,k=Math.min(1,800/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/png')),path=`uploads/logo-${rnd()}.png`;pending.set(path,{blob,url:URL.createObjectURL(blob)});data.settings.banQuyen.logo=path;render()}catch(e){toast('Không đọc được file logo. Hãy dùng PNG hoặc SVG.',1)}}
+ else if(a==='wmlogo'){const f=await chooser('image/png,image/webp,image/svg+xml,image/jpeg');if(f[0])setLogo(f[0])}
+ else if(a==='gocchk'){if(cfg.demo)return;b.disabled=true;b.textContent='Đang kiểm tra…';await gocCheck();render();toast(cfg.goc.ok?'Đã kết nối kho ảnh gốc.':cfg.goc.reason==='public'?'Kho đang công khai. Hãy chuyển sang Private trong Settings của kho.':'Chưa truy cập được kho ảnh gốc. Kiểm tra tên kho và quyền của token.',!cfg.goc.ok)}
  else if(a==='pickcv'){const f=await chooser('application/pdf');if(!f[0])return;if(f[0].size>25e6){toast('File CV quá lớn (tối đa 25 MB).',1);return}const path=`uploads/cv-${rnd()}.pdf`;pending.set(path,{blob:f[0],url:URL.createObjectURL(f[0])});data.settings.cv=path;render()}
 });
 addEventListener('beforeunload',e=>{if(data&&dirty()){e.preventDefault();e.returnValue=''}});
 
 /* ============ Đăng lên web ============ */
 function setMeta(h,attr,name,val){return h.replace(new RegExp('(<meta\\s+'+attr+'="'+name+'"\\s+content=")[^"]*(")'),(m,a,b)=>a+esc(val)+b)}
-function patchHtml(html){
- const s=data.settings,og=s.anhChiaSe||(data.projects.find(p=>p.anhBia)||{}).anhBia,desc=(s.gioiThieuNgan||s.gioiThieu||'').slice(0,200);
+function patchHtml(html,d){
+ const s=d.settings,og=s.anhChiaSe||(d.projects.find(p=>p.anhBia)||{}).anhBia,desc=(s.gioiThieuNgan||s.gioiThieu||'').slice(0,200);
  let h=html.replace(/<title>[^<]*<\/title>/,`<title>${esc(s.ten)}</title>`);
  h=setMeta(h,'name','description',desc);h=setMeta(h,'property','og:title',`${s.ten} — ${s.chucDanh}`);h=setMeta(h,'property','og:description',desc);h=setMeta(h,'property','og:url',siteUrl());
  if(og&&/^uploads\//.test(og))h=setMeta(h,'property','og:image',siteUrl()+og);
@@ -367,11 +630,10 @@ function patchHtml(html){
 /* Ảnh thu nhỏ 1200px cho các ô xem nhỏ — giữ ảnh gốc để xem phóng to */
 async function makeThumbs(d,files){
  const T=d.anhNho||{},out=[],pend=new Map(files),imgs=new Set();
- const add=p=>{if(p&&/^uploads\/.+\.(webp|jpe?g|png)$/i.test(p))imgs.add(p)};
- d.projects.forEach(p=>{add(p.anhBia);add(p.anhClay);['thuVien','banVe','anhThucTe'].forEach(k=>(p[k]||[]).forEach(add))});add(d.settings.anhDaiDien);add(d.settings.anhChiaSe);
+ d.projects.forEach(p=>projImgs(p).forEach(v=>isImg(v)&&imgs.add(v)));[d.settings.anhDaiDien,d.settings.anhChiaSe].forEach(v=>isImg(v)&&imgs.add(v));
  const nt={};
  for(const p of imgs){
-  if(T[p]){nt[p]=T[p];continue}
+  if(T[p]&&!pend.has(p)){nt[p]=T[p];continue}
   try{
    const f=pend.get(p),src=f?(f.out||f.blob):await(await fetch('../'+p,{cache:'no-store'})).blob();
    const bmp=await createImageBitmap(src),w=bmp.width,h=bmp.height;
@@ -379,26 +641,28 @@ async function makeThumbs(d,files){
     let b=await new Promise(r=>c.toBlob(r,'image/webp',.82)),ext='webp';if(!b||b.type!=='image/webp'){b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));ext='jpg'}
     const sp=p.replace(/\.[a-z]+$/i,'')+'-m.'+ext,o={blob:b,url:URL.createObjectURL(b)};out.push([sp,o]);pending.set(sp,o);nt[p]=[sp,1200,w,h]}
    else nt[p]=[p,w,w,h];
-  }catch(e){console.warn('thumb',p,e)}
+  }catch(e){console.warn('thumb',p,e);if(T[p])nt[p]=T[p]}
  }
  d.anhNho=nt;return out}
 async function publish(){
  if(!dirty()){toast('Chưa có thay đổi nào để đăng.');return}
- const bad=data.projects.find(p=>!p.ten||!p.anhBia);if(bad){toast('Có dự án chưa đủ tên hoặc ảnh bìa. Hãy hoàn thiện trước khi đăng.',1);return}
- const used=refs(data),files=[...pending].filter(([k,f])=>used.has(k)&&!f.done),del=[...origRefs].filter(k=>!used.has(k));
+ const bad=data.projects.find(p=>!p.ten||!p.anhBia);if(bad){toast(`Dự án "${bad.ten||'chưa đặt tên'}" chưa đủ tên hoặc ảnh bìa. Hãy hoàn thiện trước khi đăng.`,1);return}
+ if(cats().some(c=>!c.ten.trim())){toast('Có mục trong Danh mục chưa có tên. Hãy đặt tên trước khi đăng.',1);view='cats';render();return}
+ const used=refs(data),files=[...pending].filter(([k,f])=>used.has(k)&&!f.done&&!/-m\.(webp|jpg)$/.test(k)),del=[...origRefs].filter(k=>!used.has(k));
  data.projects.forEach(p=>{p.slug=p.slug||slugify(p.ten)});
- let json=JSON.stringify(data,null,2)+'\n',outD=null;
- const ov=document.createElement('div');ov.id='mo';ov.innerHTML='<div><h3 style="font-size:24px">Đang đăng lên web</h3><p><span class="spin"></span><span id="ps">Chuẩn bị…</span></p></div>';document.body.append(ov);const say=t=>{$('#ps').textContent=t};
+ let outD=null;
+ const ov=document.createElement('div');ov.id='mo';ov.innerHTML='<div><h3 style="font-size:24px">Đang đăng lên web</h3><p><span class="spin"></span><span id="ps">Chuẩn bị…</span></p><p class="hint">Vui lòng không đóng trang trong lúc đăng.</p></div>';document.body.append(ov);const say=t=>{$('#ps').textContent=t};
  try{
+  outD=clone(data);
   if(cfg.demo){say('Chế độ thử: đang giả lập…');await sleep(1100)}
   else{
    const R=rp(),br=cfg.branch;say('Đọc trạng thái hiện tại…');
    const ref=await gh(`${R}/git/ref/heads/${br}`),head=ref.object.sha,com=await gh(`${R}/git/commits/${head}`),tree=[];
-   say('Gắn logo bản quyền…');const baked=await prepWM(files);
-   outD=clone(data);outD.settings.daGanLogo=[...new Set([...(data.settings.daGanLogo||[]),...baked])].filter(p=>used.has(p));json=JSON.stringify(outD,null,2)+'\n';
+   say('Xử lý logo bản quyền…');const wm=await applyWM(outD,files,say);
    say('Tạo ảnh thu nhỏ…');const thumbs=await makeThumbs(outD,files);
    for(const t of thumbs)files.push(t);
-   json=JSON.stringify(outD,null,2)+'\n';
+   if(wm.ups.length||wm.dels.length){say('Cất ảnh gốc vào kho riêng tư…');await gocCommit(wm.ups,wm.dels,say)}
+   const json=JSON.stringify(outD,null,2)+'\n';
    let n=0;for(const [path,f] of files){say(`Tải lên ${++n}/${files.length}: ${path.replace('uploads/','')}`);const bl=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:await blobB64(f.out||f.blob),encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
    say('Lưu nội dung…');
    const jb=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:json,encoding:'utf-8'})});tree.push({path:'content/site.json',mode:'100644',type:'blob',sha:jb.sha});
@@ -407,7 +671,7 @@ async function publish(){
     if(window.DPT_SEO&&old.includes('<!--seo-->')){say('Tạo trang cho Google…');const out=DPT_SEO.build({html:old,data:outD,site:siteUrl(),existing:[...have]});
      for(const [path,content] of Object.entries(out.files)){const ib=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content,encoding:'utf-8'})});tree.push({path,mode:'100644',type:'blob',sha:ib.sha})}
      out.remove.forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}))}
-    else{const nw=patchHtml(old);if(nw!==old){const ib=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:nw,encoding:'utf-8'})});tree.push({path:'index.html',mode:'100644',type:'blob',sha:ib.sha})}}}catch(e){if(e.status!==404)console.warn(e)}
+    else{const nw=patchHtml(old,outD);if(nw!==old){const ib=await gh(`${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:nw,encoding:'utf-8'})});tree.push({path:'index.html',mode:'100644',type:'blob',sha:ib.sha})}}}catch(e){if(e.status!==404)console.warn(e)}
    const delAll=[...new Set([...del,...[...origRefs].filter(k=>!refs(outD).has(k))])];
    if(delAll.length){say('Dọn ảnh cũ…');delAll.filter(p=>have.has(p)&&!tree.some(t=>t.path===p)).forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}))}
    say('Tạo bản cập nhật…');
@@ -415,13 +679,16 @@ async function publish(){
    const nc=await gh(`${R}/git/commits`,{method:'POST',body:JSON.stringify({message:'Cập nhật nội dung từ trang quản trị',tree:nt.sha,parents:[head]})});
    await gh(`${R}/git/refs/heads/${br}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
   }
-  files.forEach(([,f])=>f.done=true);if(outD){data.settings.daGanLogo=outD.settings.daGanLogo;data.anhNho=outD.anhNho}origJson=JSON.stringify(data);origRefs=refs(data);ov.remove();render();
-  toast(cfg.demo?'Chế độ thử: chưa có gì được đăng thật.':'Đã đăng. Web sẽ cập nhật sau khoảng 1–2 phút.');
+  files.forEach(([,f])=>f.done=true);
+  if(!cfg.demo){data.settings.logoAnh=outD.settings.logoAnh;data.settings.anhKhongGoc=outD.settings.anhKhongGoc;data.anhNho=outD.anhNho}
+  origJson=JSON.stringify(data);origRefs=refs(data);ov.remove();render();
+  const st=wmStatus();
+  toast(cfg.demo?'Chế độ thử: chưa có gì được đăng thật.':'Đã đăng. Web sẽ cập nhật sau khoảng 1–2 phút.'+(st.stuck.length?` Lưu ý: ${st.stuck.length} ảnh không đổi được logo (xem mục Logo bản quyền).`:''));
  }catch(e){ov.remove();console.error(e);toast(errMsg(e),1)}
 }
 
 /* ============ Đăng nhập ============ */
-function start(j){data=norm(j);origJson=JSON.stringify(data);origRefs=refs(data);pending.clear();view='projects';$('#login').hidden=true;$('#shell').hidden=false;render()}
+async function start(j){data=norm(j);pending.clear();view='projects';if(!cfg.demo)await gocCheck();origJson=JSON.stringify(data);origRefs=refs(data);$('#login').hidden=true;$('#shell').hidden=false;render()}
 async function login(c){
  cfg=c;const er=$('#l-err');er.hidden=true;const go=$('#l-go');go.disabled=true;go.textContent='Đang kiểm tra…';
  try{
@@ -430,7 +697,7 @@ async function login(c){
   cfg.branch=repo.default_branch||'main';
   let j=null;try{const f=await gh(`${rp()}/contents/content/site.json?ref=${encodeURIComponent(cfg.branch)}`);j=JSON.parse(b64dec(f.content))}catch(e){if(e.status!==404)throw e}
   try{const s=JSON.stringify({owner:c.owner,repo:c.repo,token:c.token});(c.remember?localStorage:sessionStorage).setItem('dpt-admin',s)}catch(_){}
-  start(j);
+  await start(j);
  }catch(e){er.textContent=errMsg(e);er.hidden=false;$('#login').hidden=false;$('#shell').hidden=true}
  go.disabled=false;go.textContent='Đăng nhập';
 }
@@ -444,6 +711,7 @@ $('#l-demo').onclick=()=>{cfg={owner:'doanphutien',repo:'doanphutien.github.io',
  if(st&&st.token){$('#l-owner').value=st.owner;$('#l-repo').value=st.repo;await login({...st,remember:!!localStorage.getItem('dpt-admin')})}
 })();
 }
+
 </script>
 </body>
 </html>

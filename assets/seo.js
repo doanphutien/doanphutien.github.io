@@ -48,12 +48,12 @@
   add('du-an/index.html',page({title:listTitle,desc:listDesc,path:'du-an/',img:defImg,ld:[{'@type':'CollectionPage','name':listTitle,'url':site+'du-an/','mainEntity':{'@type':'ItemList','itemListElement':P.map((p,i)=>({'@type':'ListItem','position':i+1,'url':site+'du-an/'+p.slug+'/','name':p.ten}))}},crumbs([['Trang chủ',site],['Dự án',site+'du-an/']])]},ns('Dự án',`<p>${esc(listDesc)}</p>`,plinks)));
   urls.push(['du-an/',day,'0.9']);
   for(const p of P){
-   const t=`${p.ten} — ${[p.loai,p.diaDiem].filter(Boolean).join(', ')} | ${name}`;
+   const t=`${p.ten} — ${[p.theLoai||p.loai,p.diaDiem].filter(Boolean).join(', ')} | ${name}`;
    const d=cut(p.moTa||`${p.ten}: dự án ${p.loai||''} ${p.diaDiem?'tại '+p.diaDiem:''}.`);
    const imgs=[p.anhBia,...arr(p.thuVien),...arr(p.banVe),...arr(p.anhThucTe)].filter(Boolean);
-   const work={'@type':'CreativeWork','name':p.ten,'url':site+'du-an/'+p.slug+'/','description':d,'genre':p.loai||undefined,'dateCreated':p.nam?String(p.nam):undefined,'locationCreated':p.diaDiem?{'@type':'Place','name':p.diaDiem}:undefined,'creator':{'@id':site+'#nguoi'},'image':imgs.slice(0,10).map(abs),'inLanguage':'vi'};
+   const work={'@type':'CreativeWork','name':p.ten,'url':site+'du-an/'+p.slug+'/','description':d,'genre':[p.loai,p.theLoai].filter(Boolean).join(' – ')||undefined,'dateCreated':p.nam?String(p.nam):undefined,'locationCreated':p.diaDiem?{'@type':'Place','name':p.diaDiem}:undefined,'creator':{'@id':site+'#nguoi'},'image':imgs.slice(0,10).map(abs),'inLanguage':'vi'};
    add(`du-an/${p.slug}/index.html`,page({title:t,desc:d,path:`du-an/${p.slug}/`,img:p.anhBia||defImg,type:'article',ld:[work,person,crumbs([['Trang chủ',site],['Dự án',site+'du-an/'],[p.ten,site+'du-an/'+p.slug+'/']])]},
-    ns(p.ten,`<p>${esc([p.loai,p.diaDiem,p.nam,p.dienTich].filter(Boolean).join(' · '))}</p>${String(p.moTa||'').split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}${imgs.length?`<img src="/${esc(imgs[0])}" alt="${esc(p.ten)}" width="800">`:''}`,[['/du-an/','← Tất cả dự án']])));
+    ns(p.ten,`<p>${esc([p.loai,p.theLoai,p.diaDiem,p.nam,p.dienTich].filter(Boolean).join(' · '))}</p>${String(p.moTa||'').split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}${imgs.length?`<img src="/${esc(imgs[0])}" alt="${esc(p.ten)}" width="800">`:''}`,[['/du-an/','← Tất cả dự án']])));
    urls.push([`du-an/${p.slug}/`,day,'0.8',imgs.slice(0,10)]);
   }
   const cvTitle=`Hồ sơ | ${name}`,cvDesc=cut(S.gioiThieu||homeDesc);

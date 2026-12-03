@@ -48,3 +48,10 @@ Mã này (token) cho phép trang quản trị lưu dự án vào kho của bạn
 - Hồ sơ có thêm **Triết lý thiết kế** và **Lĩnh vực chuyên môn**.
 - **Form liên hệ** gửi qua dịch vụ miễn phí FormSubmit: lần đầu hãy tự gửi thử một lời nhắn ở trang Liên hệ, rồi bấm **Activate Form** trong email xác nhận gửi về hộp thư.
 - Để Google lập chỉ mục nhanh hơn: vào https://search.google.com/search-console , thêm `https://doanphutien.github.io/`, xác minh, rồi gửi sitemap `sitemap.xml`.
+
+## Cập nhật 12/2026
+
+- **Danh mục**: menu *Danh mục* trong trang quản trị cho phép tạo mục (Kiến trúc, Nội thất, Sân vườn…) và chia thể loại (Nhà phố, Villa, Nhà mái Nhật, Hiện đại, Tân cổ điển…). Web lọc dự án theo mục rồi theo thể loại.
+- **Kéo thả**: kéo ảnh từ máy tính thả thẳng vào ô ảnh hoặc thư viện ảnh; giữ biểu tượng ⠿ để sắp xếp dự án, chuyển dự án sang mục khác, sắp xếp ảnh và sắp xếp mục.
+- **Logo bản quyền tự cập nhật**: cần một kho GitHub riêng tư tên `anh-goc` để cất ảnh gốc (chưa gắn logo), và token phải được cấp quyền cho cả kho này (xem hướng dẫn trong mục *Logo bản quyền* của trang quản trị). Khi đổi logo hoặc cài đặt logo, bấm *Đăng lên web* là mọi ảnh được in lại logo mới.
+- Ảnh đã in logo trước khi có kho ảnh gốc không đổi được logo; muốn đổi, hãy xóa và tải lại ảnh gốc của các ảnh đó.
