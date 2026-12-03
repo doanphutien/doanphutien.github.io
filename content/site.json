@@ -68,32 +68,35 @@
       }
     ],
     "anhChiaSe": "uploads/mx21t20pwqlt.jpg",
-    "kyNang": [
+    "danhMuc": [
       {
-        "ten": "SketchUp",
-        "muc": 80
+        "ten": "Kiến trúc",
+        "theLoai": [
+          "Nhà phố",
+          "Villa (biệt thự)",
+          "Nhà mái Nhật"
+        ]
       },
       {
-        "ten": "V-Ray",
-        "muc": 88
+        "ten": "Nội thất",
+        "theLoai": [
+          "Hiện đại",
+          "Tân cổ điển"
+        ]
       },
       {
-        "ten": "Enscape",
-        "muc": 85
+        "ten": "Sân vườn",
+        "theLoai": []
       },
       {
-        "ten": "D5 Render",
-        "muc": 80
-      },
-      {
-        "ten": "AutoCAD",
-        "muc": 85
-      },
-      {
-        "ten": "Photoshop",
-        "muc": 80
+        "ten": "Ngoại thất",
+        "theLoai": []
       }
     ],
+    "trietLy": "",
+    "chuyenMon": [],
+    "formEmail": "",
+    "khoAnhGoc": "anh-goc",
     "banQuyen": {
       "bat": true,
       "logo": "uploads/logo-mx23a67dy5bk.png",
@@ -106,23 +109,32 @@
       "anhBia": true,
       "anhClay": false
     },
-    "daGanLogo": [
-      "uploads/mx7e75pbnvu7.webp",
-      "uploads/mx7e7bcdfb5q.webp",
-      "uploads/mx7e7bm7ayqh.webp",
-      "uploads/mx7e7bvn61la.webp",
-      "uploads/mx7e7c698smy.webp",
-      "uploads/mx7ekeu19c05.webp"
-    ],
-    "chuyenMon": [],
-    "trietLy": "",
-    "formEmail": ""
+    "logoAnh": {
+      "uploads/mx7e75pbnvu7.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx7e7bcdfb5q.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx7e7bm7ayqh.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx7e7bvn61la.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx7e7c698smy.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx7ekeu19c05.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx21x5olzfpg.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23o5djsiol.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23ofd1oxw9.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23ofn6gc8i.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23ofy0kuu6.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23og9glhfc.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23ogkkt5jy.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23oguqhpdj.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23oh5385zd.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]",
+      "uploads/mx23ohfwvr2h.webp": "[\"uploads/logo-mx23a67dy5bk.png\",\"goc\",30,7,3,\"bc\"]"
+    },
+    "anhKhongGoc": []
   },
   "projects": [
     {
       "slug": "fdg",
       "ten": "A HUÂN BẮC NINH",
       "loai": "Kiến trúc",
+      "theLoai": "",
       "diaDiem": "fdsf",
       "nam": "2026",
       "dienTich": "",
@@ -144,7 +156,8 @@
     {
       "slug": "fgfdg",
       "ten": "fgfdg",
-      "loai": "Nội thất",
+      "loai": "Kiến trúc",
+      "theLoai": "",
       "diaDiem": "dfgdfg",
       "nam": "2026",
       "dienTich": "",
@@ -163,7 +176,8 @@
     {
       "slug": "fsdf",
       "ten": "fsdf",
-      "loai": "Ngoại thất",
+      "loai": "Kiến trúc",
+      "theLoai": "",
       "diaDiem": "ádadd",
       "nam": "2026",
       "dienTich": "",
