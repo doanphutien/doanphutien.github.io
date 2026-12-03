@@ -105,31 +105,40 @@
       "thuVien": true,
       "anhBia": true,
       "anhClay": false
-    }
+    },
+    "daGanLogo": [
+      "uploads/mx7e75pbnvu7.webp",
+      "uploads/mx7e7bcdfb5q.webp",
+      "uploads/mx7e7bm7ayqh.webp",
+      "uploads/mx7e7bvn61la.webp",
+      "uploads/mx7e7c698smy.webp"
+    ],
+    "chuyenMon": [],
+    "trietLy": "",
+    "formEmail": ""
   },
   "projects": [
     {
       "slug": "fdg",
-      "ten": "fdg",
+      "ten": "A HUÂN BẮC NINH",
       "loai": "Kiến trúc",
       "diaDiem": "fdsf",
       "nam": "2026",
       "dienTich": "",
       "phanMem": "fsdf",
       "noiBat": false,
-      "moTa": "sdfdsf",
-      "anhBia": "uploads/mx1kutp9t53y.webp",
+      "moTa": "NHÀ MÁI NHẬT 2 TẦNG",
+      "anhBia": "uploads/mx7e75pbnvu7.webp",
       "anhClay": "",
       "thuVien": [
-        "uploads/mx1kv9h1fxte.webp",
-        "uploads/mx1kv9is9juq.webp",
-        "uploads/mx1kv9frezm7.webp",
-        "uploads/mx1kv9n0pkx9.webp",
-        "uploads/mx1kv9o4j817.webp",
-        "uploads/mx1kv9oph248.webp",
-        "uploads/mx1kv9plv005.webp",
-        "uploads/mx1kv9rm5efz.webp"
-      ]
+        "uploads/mx7e7bcdfb5q.webp",
+        "uploads/mx7e7bm7ayqh.webp",
+        "uploads/mx7e7bvn61la.webp",
+        "uploads/mx7e7c698smy.webp"
+      ],
+      "banVe": [],
+      "vatLieu": "",
+      "anhThucTe": []
     },
     {
       "slug": "fgfdg",
@@ -145,7 +154,10 @@
       "anhClay": "uploads/mx21x2uhjzmh.webp",
       "thuVien": [
         "uploads/mx21x5olzfpg.webp"
-      ]
+      ],
+      "banVe": [],
+      "vatLieu": "",
+      "anhThucTe": []
     },
     {
       "slug": "fsdf",
@@ -168,7 +180,120 @@
         "uploads/mx23oguqhpdj.webp",
         "uploads/mx23oh5385zd.webp",
         "uploads/mx23ohfwvr2h.webp"
-      ]
+      ],
+      "banVe": [],
+      "vatLieu": "",
+      "anhThucTe": []
     }
-  ]
+  ],
+  "anhNho": {
+    "uploads/mx7e75pbnvu7.webp": [
+      "uploads/mx7e75pbnvu7-m.webp",
+      1200,
+      2280,
+      1873
+    ],
+    "uploads/mx7e7bcdfb5q.webp": [
+      "uploads/mx7e7bcdfb5q-m.webp",
+      1200,
+      2280,
+      1873
+    ],
+    "uploads/mx7e7bm7ayqh.webp": [
+      "uploads/mx7e7bm7ayqh-m.webp",
+      1200,
+      2280,
+      1873
+    ],
+    "uploads/mx7e7bvn61la.webp": [
+      "uploads/mx7e7bvn61la-m.webp",
+      1200,
+      2280,
+      1873
+    ],
+    "uploads/mx7e7c698smy.webp": [
+      "uploads/mx7e7c698smy-m.webp",
+      1200,
+      2280,
+      1873
+    ],
+    "uploads/mx21x0nrabld.webp": [
+      "uploads/mx21x0nrabld.webp",
+      911,
+      911,
+      620
+    ],
+    "uploads/mx21x2uhjzmh.webp": [
+      "uploads/mx21x2uhjzmh.webp",
+      433,
+      433,
+      227
+    ],
+    "uploads/mx21x5olzfpg.webp": [
+      "uploads/mx21x5olzfpg.webp",
+      336,
+      336,
+      222
+    ],
+    "uploads/mx23o5djsiol.webp": [
+      "uploads/mx23o5djsiol-m.webp",
+      1200,
+      2280,
+      1939
+    ],
+    "uploads/mx23ofd1oxw9.webp": [
+      "uploads/mx23ofd1oxw9-m.webp",
+      1200,
+      2400,
+      1793
+    ],
+    "uploads/mx23ofn6gc8i.webp": [
+      "uploads/mx23ofn6gc8i-m.webp",
+      1200,
+      2400,
+      1793
+    ],
+    "uploads/mx23ofy0kuu6.webp": [
+      "uploads/mx23ofy0kuu6-m.webp",
+      1200,
+      2400,
+      1793
+    ],
+    "uploads/mx23og9glhfc.webp": [
+      "uploads/mx23og9glhfc-m.webp",
+      1200,
+      2400,
+      1793
+    ],
+    "uploads/mx23ogkkt5jy.webp": [
+      "uploads/mx23ogkkt5jy-m.webp",
+      1200,
+      2280,
+      1939
+    ],
+    "uploads/mx23oguqhpdj.webp": [
+      "uploads/mx23oguqhpdj-m.webp",
+      1200,
+      2280,
+      1939
+    ],
+    "uploads/mx23oh5385zd.webp": [
+      "uploads/mx23oh5385zd-m.webp",
+      1200,
+      2280,
+      1939
+    ],
+    "uploads/mx23ohfwvr2h.webp": [
+      "uploads/mx23ohfwvr2h-m.webp",
+      1200,
+      2280,
+      1939
+    ],
+    "uploads/mx21t20pwqlt.jpg": [
+      "uploads/mx21t20pwqlt.jpg",
+      1200,
+      1200,
+      630
+    ]
+  }
 }
