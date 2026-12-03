@@ -154,29 +154,9 @@
       "anhThucTe": []
     },
     {
-      "slug": "fgfdg",
-      "ten": "fgfdg",
-      "loai": "Kiến trúc",
-      "theLoai": "",
-      "diaDiem": "dfgdfg",
-      "nam": "2026",
-      "dienTich": "",
-      "phanMem": "",
-      "noiBat": true,
-      "moTa": "dfgdfg",
-      "anhBia": "uploads/mx7ekeu19c05.webp",
-      "anhClay": "uploads/mx21x2uhjzmh.webp",
-      "thuVien": [
-        "uploads/mx21x5olzfpg.webp"
-      ],
-      "banVe": [],
-      "vatLieu": "",
-      "anhThucTe": []
-    },
-    {
       "slug": "fsdf",
       "ten": "fsdf",
-      "loai": "Kiến trúc",
+      "loai": "Nội thất",
       "theLoai": "",
       "diaDiem": "ádadd",
       "nam": "2026",
@@ -195,6 +175,26 @@
         "uploads/mx23oguqhpdj.webp",
         "uploads/mx23oh5385zd.webp",
         "uploads/mx23ohfwvr2h.webp"
+      ],
+      "banVe": [],
+      "vatLieu": "",
+      "anhThucTe": []
+    },
+    {
+      "slug": "fgfdg",
+      "ten": "fgfdg",
+      "loai": "Ngoại thất",
+      "theLoai": "",
+      "diaDiem": "dfgdfg",
+      "nam": "2026",
+      "dienTich": "",
+      "phanMem": "",
+      "noiBat": true,
+      "moTa": "dfgdfg",
+      "anhBia": "uploads/mx7ekeu19c05.webp",
+      "anhClay": "uploads/mx21x2uhjzmh.webp",
+      "thuVien": [
+        "uploads/mx21x5olzfpg.webp"
       ],
       "banVe": [],
       "vatLieu": "",
@@ -231,24 +231,6 @@
       1200,
       2280,
       1873
-    ],
-    "uploads/mx7ekeu19c05.webp": [
-      "uploads/mx7ekeu19c05-m.webp",
-      1200,
-      2400,
-      1905
-    ],
-    "uploads/mx21x2uhjzmh.webp": [
-      "uploads/mx21x2uhjzmh.webp",
-      433,
-      433,
-      227
-    ],
-    "uploads/mx21x5olzfpg.webp": [
-      "uploads/mx21x5olzfpg.webp",
-      336,
-      336,
-      222
     ],
     "uploads/mx23o5djsiol.webp": [
       "uploads/mx23o5djsiol-m.webp",
@@ -303,6 +285,24 @@
       1200,
       2280,
       1939
+    ],
+    "uploads/mx7ekeu19c05.webp": [
+      "uploads/mx7ekeu19c05-m.webp",
+      1200,
+      2400,
+      1905
+    ],
+    "uploads/mx21x2uhjzmh.webp": [
+      "uploads/mx21x2uhjzmh.webp",
+      433,
+      433,
+      227
+    ],
+    "uploads/mx21x5olzfpg.webp": [
+      "uploads/mx21x5olzfpg.webp",
+      336,
+      336,
+      222
     ],
     "uploads/mx21t20pwqlt.jpg": [
       "uploads/mx21t20pwqlt.jpg",
