@@ -282,6 +282,7 @@ body.ready .reveal{clip-path:inset(0)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,6vw,100px);align-items:start;margin-top:clamp(40px,5vw,64px)}
 .cinfo .ct{margin-top:0}
 .cinfo .ct li:first-child{border-top:1px solid var(--line)}
+.btn.zbtn{width:100%;margin-top:24px;border-radius:10px;background:#0068ff;border-color:#0068ff;color:#fff}.btn.zbtn:hover{background:#0054cc;border-color:#0054cc;color:#fff}.btn.zbtn:hover svg{transform:none}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
 .form .full{grid-column:1/-1}
 .form label{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
@@ -554,7 +555,7 @@ const formTo=()=>S.formEmail||S.email;
 function contact(){
  const to=formTo(),types=['Diễn họa 3D kiến trúc','Diễn họa / thiết kế nội thất','Tuyển dụng / hợp tác','Khác'];
  return `<section class="band top"><div class="wrap"><h1 class="pt rv">Liên <em>hệ</em></h1><p class="lead rv">Bạn có công trình cần diễn họa, cần tư vấn thiết kế, hoặc muốn hợp tác? Hãy để lại lời nhắn, tôi sẽ phản hồi sớm.</p>
- <div class="cgrid"><div class="cinfo rv">${ctList(true)}</div>
+ <div class="cgrid"><div class="cinfo rv">${ctList(true)}${digits(S.zalo).length>=9?`<a class="btn zbtn" href="https://zalo.me/${digits(S.zalo)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Nhắn tin Zalo</a>`:''}</div>
  <div class="rv">${to?`<form class="form" id="cform" novalidate><div><label for="f-ten">Họ và tên *</label><input id="f-ten" name="name" autocomplete="name" required maxlength="120"></div><div><label for="f-lh">Email hoặc số điện thoại *</label><input id="f-lh" name="contact" autocomplete="email" required maxlength="160"></div><div class="full"><label for="f-loai">Nội dung cần trao đổi</label><select id="f-loai" name="topic">${types.map(t=>`<option>${t}</option>`).join('')}</select></div><div class="full"><label for="f-nd">Lời nhắn *</label><textarea id="f-nd" name="message" required maxlength="5000" placeholder="Quy mô công trình, số lượng góc ảnh, thời gian mong muốn…"></textarea></div><input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full act"><button class="btn fill" type="submit">Gửi lời nhắn ${arrow}</button><span class="msg" id="fmsg" role="status" aria-live="polite"></span></div></form>`:`<p class="mute">Bạn có thể liên hệ trực tiếp qua email hoặc điện thoại bên cạnh.</p>`}</div></div></div></section>`;
 }
 async function sendForm(f){
